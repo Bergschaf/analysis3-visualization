@@ -5,7 +5,19 @@ A static, dark-themed visualization of the **Höhere Analysis (Analysis 3)** cou
 progressive disclosure, proof dependency arrows, and a detail panel with full
 statement+proof in Typst-rendered MathML.
 
-**Status: Build complete & visually verified.**
+**Status: Build complete & visually verified. Published on GitHub Pages.**
+
+## Deployment
+
+- **GitHub repo:** https://github.com/Bergschaf/analysis3-visualization
+- **Live URL:** https://bergschaf.github.io/analysis3-visualization/
+
+To update after any change:
+```bash
+python3 build.py   # (+ build_dataset.py / render_math.py if data changed)
+git add -A && git commit -m "Update visualization" && git push
+```
+GitHub Pages redeploys automatically on every push to `main`.
 
 ## Architecture
 
