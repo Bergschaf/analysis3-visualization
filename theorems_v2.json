@@ -1,0 +1,4051 @@
+{
+  "course": {
+    "title": "Höhere Analysis (Analysis 3)",
+    "lecturer": "Jan Fuhrmann",
+    "semester": "Wintersemester 2026/27",
+    "source": "Skript_aktuell.pdf"
+  },
+  "stages": [
+    {
+      "id": "stage-measure",
+      "name": "Stufe A",
+      "title": "Vom Volumen zum Lebesguemaß",
+      "color": "#58a6ff",
+      "sections": "Kap. 1 · 1.1–1.5 (S. 7–31)",
+      "question": "Warum reicht der Jordaninhalt nicht aus, und wie konstruieren wir ein $sigma$-additives Maß?",
+      "purpose": "Vitali und Banach-Tarski zeigen: Auf ganz $cal(P)(RR^d)$ gibt es kein ideales Volumen. Über endliche Quader ($lambda$) und abzählbare Überdeckungen ($ell_d^*$) filtert das Carathéodory-Kriterium genau die $sigma$-Algebra $cal(M)_d$, auf der $ell_d$ ein vollständiges, reguläres Maß wird.",
+      "takeaway": "Endliche Quader $->$ $ell_d^*$ $->$ Carathéodory $cal(M)_d$ $->$ reguläres Maß $ell_d$"
+    },
+    {
+      "id": "stage-functions",
+      "name": "Stufe B",
+      "title": "Von messbaren Mengen zu messbaren Funktionen",
+      "color": "#3fb950",
+      "sections": "Kap. 2 · 2.1–2.2 (S. 33–41)",
+      "question": "Welche Funktionen passen zu $cal(M)_d$ und wie lassen sie sich approximieren?",
+      "purpose": "Messbarkeit über Niveaumengen ${f <= c} in cal(M)_d$ ist stabil unter Operationen und Grenzwerten. Treppenfunktionen $T(Omega)$ (endliches Maß bei $a_n != 0$) bilden eine echte Teilklasse einfacher Funktionen und approximieren jede messbare Funktion punktweise (Satz 2.13); Egoroff und Lusin liefern Fast-Gleichmäßigkeit bzw. Fast-Stetigkeit.",
+      "takeaway": "Niveaumengen $->$ $T(Omega) subset \"einfach\" subset \"messbar\"$ $->$ Approximation (Satz 2.13)"
+    },
+    {
+      "id": "stage-integral",
+      "name": "Stufe C",
+      "title": "Das Lebesgueintegral aufbauen",
+      "color": "#d29922",
+      "sections": "Kap. 3 · 3.1–3.5 (S. 43–55)",
+      "question": "Wie erweitert man das Integral schrittweise von Treppenfunktionen auf allgemeine Funktionen?",
+      "purpose": "Konstruktion als 4-stufige Treppe (Wertebereich statt Definitionsbereich zerlegen): Treppenfunktionen $->$ nichtnegative einfache $->$ nichtnegative messbare ($sup$) $->$ allgemeine integrierbare ($f^+ - f^-$). Satz 3.12 (Monotone Konvergenz) legitimiert den Grenzwerttausch.",
+      "takeaway": "$T(Omega)$ $->$ einfach ($>= 0$) $->$ messbar ($>= 0$) + Satz 3.12 $->$ integrierbar ($cal(L)^1$)"
+    },
+    {
+      "id": "stage-convergence",
+      "name": "Stufe D",
+      "title": "Funktionenräume & Konvergenzsätze",
+      "color": "#f778ba",
+      "sections": "Kap. 3 · 3.6–3.8 (S. 56–64)",
+      "question": "Welche Raumstruktur entsteht modulo f.ü.-Gleichheit und wann darf man $lim$ und $integral$ tauschen?",
+      "purpose": "Äquivalenzklassen $[f]$ modulo fast-überall-Gleichheit machen $L^1(Omega)$ und $L^p(Omega)$ zu normierten Räumen. Aus Satz 3.12 folgt Fatou (Satz 3.28) und über Lemma 3.30 die Majorisierte Konvergenz (Satz 3.31). Die Riemann-Brücke (Sätze 3.32–3.33) verankert die Theorie an der klassischen Analysis.",
+      "takeaway": "Satz 3.12 $->$ Fatou $->$ Lemma 3.30 $->$ Majorisierte Konvergenz; Brücke zu Riemann"
+    },
+    {
+      "id": "stage-prod",
+      "name": "Stufe E",
+      "title": "Mehrdimensionale Integration",
+      "color": "#a371f7",
+      "sections": "Kap. 3 · 3.9–3.10 (S. 65–76)",
+      "question": "Wie zerlegt man Produktintegrale und wie transformiert sich das Integral unter Koordinatenwechsel?",
+      "purpose": "Cavalieri misst Mengen über Schnitte; darauf bauen Fubini (integrierbare $f$) und Tonelli (nichtnegative messbare $f$) zur Berechnung via iterierter Integrale. Die Transformationsformel (Satz 3.46) krönt den Kurs mit dem Volumenverzerrungsfaktor $|det D Phi|$.",
+      "takeaway": "Cavalieri $->$ Fubini / Tonelli $->$ Transformationsformel ($|det D Phi|$)"
+    }
+  ],
+  "subgroups": [
+    {
+      "id": "sub-obstruction",
+      "title": "1.1 Maßproblem & Obstruktionen",
+      "stage": "stage-measure",
+      "order": 1,
+      "purpose": "Riemann versagt bei der Dirichlet-Funktion. Vitali & Banach-Tarski zeigen: Auf ganz $cal(P)(RR^d)$ gibt es kein Maß $==>$ Mengensystem einschränken."
+    },
+    {
+      "id": "sub-jordan",
+      "title": "1.2 Jordanscher Inhalt",
+      "stage": "stage-measure",
+      "order": 2,
+      "purpose": "Endliche Quaderapproximationen von innen/außen ($lambda_*, lambda^*$): beschränkte Mengen bilden nur einen Ring, nur endlich additiv."
+    },
+    {
+      "id": "sub-outer",
+      "title": "1.3 Äußeres Lebesguemaß",
+      "stage": "stage-measure",
+      "order": 3,
+      "purpose": "Abzählbare halboffene Quaderüberdeckungen definieren $ell_d^*$ auf ganz $cal(P)(RR^d)$: monoton, $sigma$-subadditiv, translationsinvariant — aber nicht $sigma$-additiv."
+    },
+    {
+      "id": "sub-caratheodory",
+      "title": "1.4 Carathéodory & $sigma$-Algebra $cal(M)_d$",
+      "stage": "stage-measure",
+      "order": 4,
+      "purpose": "Das Spaltungskriterium filtert $cal(M)_d subset.neq cal(P)(RR^d)$ heraus — eine $sigma$-Algebra mit $sigma$-additivem $ell_d^*$, die $cal(B)_d$ und alle Jordan-messbaren Mengen umfasst."
+    },
+    {
+      "id": "sub-measurespace",
+      "title": "1.5 Maßraum $(RR^d, cal(M)_d, ell_d)$ & Regularität",
+      "stage": "stage-measure",
+      "order": 5,
+      "purpose": "Einschränkung liefert das vollständige, $sigma$-endliche Maß $ell_d$, stetig von innen/außen und regulär durch offene/abgeschlossene Mengen."
+    },
+    {
+      "id": "sub-levelsets",
+      "title": "2.1 Messbarkeit über Niveaumengen",
+      "stage": "stage-functions",
+      "order": 1,
+      "purpose": "Subniveaumengen ${f <= c} in cal(M)_d$ machen Stetigkeit, Summen, Produkte und Limites messbar."
+    },
+    {
+      "id": "sub-simple",
+      "title": "2.2a Einfache & Treppenfunktionen",
+      "stage": "stage-functions",
+      "order": 2,
+      "purpose": "Endliche Linearkombinationen von Indikatoren: Treppenfunktionen $T(Omega)$ fordern zusätzlich Reellwertigkeit und $ell_d(A_n) < oo$ für $a_n != 0$."
+    },
+    {
+      "id": "sub-approx",
+      "title": "2.2b Approximation & Regularität",
+      "stage": "stage-functions",
+      "order": 3,
+      "purpose": "Satz 2.13 liefert $f_n -> f$ durch $T(Omega)$ (Grundlage von Stufe C); Egoroff und Lusin sind Regularitätsfolgen auf messbaren Räumen."
+    },
+    {
+      "id": "sub-history",
+      "title": "3.1 Historische Zugänge (Riemann vs. Lebesgue vs. Young)",
+      "stage": "stage-integral",
+      "order": 0,
+      "purpose": "Riemann zerlegt den Definitionsbereich $[a,b]$; Lebesgue zerlegt den Wertebereich in Niveaumengen und misst deren Größe mit $ell_d$ (Young: Zerlegung in messbare Mengen)."
+    },
+    {
+      "id": "sub-step",
+      "title": "3.2 Stufe 1: Treppenfunktionen $T(Omega)$",
+      "stage": "stage-integral",
+      "order": 1,
+      "purpose": "Einstieg mit immer endlichen gewichteten Summen $sum a_n ell_d(A_n)$ — Linearität, Monotonie, Normierung."
+    },
+    {
+      "id": "sub-simple-nonneg",
+      "title": "3.3 Stufe 2: Nichtnegative einfache Funktionen",
+      "stage": "stage-integral",
+      "order": 2,
+      "purpose": "Werte in $[0, +oo]$ und Mengen mit $ell_d = +oo$ zulassen; Satz 3.6 beweist erstmals monotone Konvergenz."
+    },
+    {
+      "id": "sub-nonneg",
+      "title": "3.4 Stufe 3: Nichtnegative messbare Funktionen",
+      "stage": "stage-integral",
+      "order": 3,
+      "purpose": "Supremum über einfache Untersummen; Satz 3.12 (Monotone Konvergenz) ist der zentrale Motor der Theorie."
+    },
+    {
+      "id": "sub-signed",
+      "title": "3.5 Stufe 4: Allgemeine & integrierbare Funktionen",
+      "stage": "stage-integral",
+      "order": 4,
+      "purpose": "Zerlegung $f = f^+ - f^-$: Unterscheidung zwischen quasiintegrierbar ($overline(RR)$) und integrierbar ($cal(L)^1(Omega)$, $|f|$ integrierbar)."
+    },
+    {
+      "id": "sub-l1",
+      "title": "3.6 Die normierten Räume $L^1(Omega)$ & $L^p(Omega)$",
+      "stage": "stage-convergence",
+      "order": 1,
+      "purpose": "Äquivalenzklassen modulo f.ü.-Gleichheit machen $|dot|_1$ zur Norm. $L^1, L^p, L^oo$ sind eigenständige Räume (ohne Hypothese $ell_d(Omega)<oo$ keine Inklusionskette!)."
+    },
+    {
+      "id": "sub-convergence-thms",
+      "title": "3.7 Konvergenzsätze (Fatou & Majorisierte Konvergenz)",
+      "stage": "stage-convergence",
+      "order": 2,
+      "purpose": "Ohne Monotonie liefert Fatou (Satz 3.28) die $liminf$-Schranke; mit integrierbarer Majorante $g$ liefert Satz 3.31 volle Konvergenz."
+    },
+    {
+      "id": "sub-riemann-bridge",
+      "title": "3.8 Brücke zum Riemann-Integral",
+      "stage": "stage-convergence",
+      "order": 3,
+      "purpose": "Lebesgue charakterisiert Riemann-Integrierbarkeit (f.ü. stetig) und beweist Gleichheit der Integrale."
+    },
+    {
+      "id": "sub-product",
+      "title": "3.9 Produkträume: Cavalieri, Fubini & Tonelli",
+      "stage": "stage-prod",
+      "order": 1,
+      "purpose": "Cavalieri (Schnitte) $==>$ Fubini (für integrierbare $f$) vs. Tonelli (für $f >= 0$, Werte in $[0,+oo]$)."
+    },
+    {
+      "id": "sub-transform",
+      "title": "3.10 Die Transformationsformel",
+      "stage": "stage-prod",
+      "order": 2,
+      "purpose": "1D-Substitution $==>$ $C^1$-Diffeomorphismen $==>$ Bildmaß-Schranke mit $|det D Phi|$ $==>$ allgemeine Transformationsformel."
+    }
+  ],
+  "proof_dependencies": [
+    {
+      "dependent": "Satz 1.2",
+      "prerequisite": "Definition 1.1",
+      "page": 25,
+      "evidence": "„Wir haben nämlich nur die in Definition 1.1 verlangten Eigenschaften benutzt um einen Widerspruch herbei zu führen.“ (Bsp. 5, S. 25)"
+    },
+    {
+      "dependent": "Satz 1.2",
+      "prerequisite": "Satz 1.23",
+      "page": 25,
+      "evidence": "„Und schließlich sichert die Translationsinvarianz (Satz 1.23 (iii)) des äußeren Lebesguemaßes ℓ*₁(Aₙ) = ℓ*₁(A) für alle n.“ (S. 25)"
+    },
+    {
+      "dependent": "Satz 1.2",
+      "prerequisite": "Satz 1.21",
+      "page": 25,
+      "evidence": "„Zusammen erhalten wir aus der Monotonie des äußeren Lebesguemaßes: 1 ≤ ℓ*₁(⋃ Aₙ) ≤ 2.“ (S. 25)"
+    },
+    {
+      "dependent": "Lemma 1.10",
+      "prerequisite": "Lemma 1.9",
+      "page": 14,
+      "evidence": "„Nach Lemma 1.9 enthält dann |x, y| ⊂ C (da C konvex) den für (ii) nötigen Randpunkt...“ (S. 14)"
+    },
+    {
+      "dependent": "Satz 1.11",
+      "prerequisite": "Lemma 1.10",
+      "page": 14,
+      "evidence": "„Die zu W̄ₙ(A) gehörenden konvexen Würfel n-ter Stufe gehören nach Lemma 1.10 entweder zu Wₙ(Å) oder zu W̄ₙ(∂A).“ (S. 14)"
+    },
+    {
+      "dependent": "Satz 1.11",
+      "prerequisite": "Lemma 1.8",
+      "page": 14,
+      "evidence": "„Die Behauptung folgt dann sofort aus den Konvergenzen in [Lemma] 1.8 und Satz 1.7 (vi).“ (im Skript versehentlich als Satz 1.8, S. 14)"
+    },
+    {
+      "dependent": "Satz 1.11",
+      "prerequisite": "Satz 1.7",
+      "page": 14,
+      "evidence": "„...aus den Konvergenzen in Satz 1.8 und Satz 1.7 (vi).“ (S. 14)"
+    },
+    {
+      "dependent": "Satz 1.12",
+      "prerequisite": "Satz 1.11",
+      "page": 14,
+      "evidence": "„Beweis. Nach Satz 1.11 (i) gilt genau dann λ_*(A) = λ*(A) (Jordan-Messbarkeit) wenn λ*(∂A) = 0.“ (S. 14)"
+    },
+    {
+      "dependent": "Satz 1.13",
+      "prerequisite": "Satz 1.12",
+      "page": 14,
+      "evidence": "„λ*(∂A ∪ ∂B) ≤ λ*(∂A) + λ*(∂B) = 0. Satz 1.12 liefert dann die Aussagen.“ (S. 14)"
+    },
+    {
+      "dependent": "Satz 1.15",
+      "prerequisite": "Satz 1.11",
+      "page": 15,
+      "evidence": "„Für die Additivität (ii) nutzen wir Satz 1.11 (iii) und λ* = λ auf Jordan-messbaren Mengen.“ (S. 15)"
+    },
+    {
+      "dependent": "Satz 1.23",
+      "prerequisite": "Satz 1.7",
+      "page": 18,
+      "evidence": "Nutzt Jordan-Messbarkeit und Volumen von Quadern (Satz 1.7 (iii)) für (ii) Normierung."
+    },
+    {
+      "dependent": "Lemma 1.26",
+      "prerequisite": "Definition 1.24",
+      "page": 20,
+      "evidence": "„...ergibt die Monotonie des äußeren Lebesguemaßes: ℓ*d(B) ≥ 0 + ℓ*d(B\\A) = ℓ*d(B∩A) + ℓ*d(B\\A).“ (S. 20)"
+    },
+    {
+      "dependent": "Lemma 1.27",
+      "prerequisite": "Definition 1.24",
+      "page": 20,
+      "evidence": "„Das ergibt sich sofort aus der Definition, denn ℓ*d(B) = ℓ*d(B∩A) + ℓ*d(B∩Aᶜ).“ (S. 20)"
+    },
+    {
+      "dependent": "Lemma 1.28",
+      "prerequisite": "Satz 1.13",
+      "page": 21,
+      "evidence": "„Für jedes k sind dann nach Satz 1.13 auch Q_k ∩ A und Q_k \\ A Jordan-messbar...“ (S. 21)"
+    },
+    {
+      "dependent": "Lemma 1.28",
+      "prerequisite": "Satz 1.15",
+      "page": 21,
+      "evidence": "„...und anschließend die Additivität des Jordaninhalts (Satz 1.15(ii)) für jedes k.“ (S. 21)"
+    },
+    {
+      "dependent": "Lemma 1.29",
+      "prerequisite": "Definition 1.24",
+      "page": 21,
+      "evidence": "Spaltet Testmenge B zweimal mittels Definition 1.24 für A₁ und A₂."
+    },
+    {
+      "dependent": "Lemma 1.29",
+      "prerequisite": "Lemma 1.27",
+      "page": 21,
+      "evidence": "Schnitt und Differenz ergeben sich aus Vereinigung und Komplement (Lemma 1.27)."
+    },
+    {
+      "dependent": "Lemma 1.30",
+      "prerequisite": "Definition 1.24",
+      "page": 22,
+      "evidence": "„...liefert die Testmenge B = A₁ ∪ A₂ für die Messbarkeit von A₂: ℓ*d(A₁ ∪ A₂) = ...“ (S. 22)"
+    },
+    {
+      "dependent": "Satz 1.31",
+      "prerequisite": "Lemma 1.29",
+      "page": 23,
+      "evidence": "„Mit den de-Morganschen Regeln und Lemma 1.29 erhalten wir sofort [die Disjunktierung]...“ (S. 23)"
+    },
+    {
+      "dependent": "Korollar 1.32",
+      "prerequisite": "Satz 1.31",
+      "page": 23,
+      "evidence": "Abzählbarer Durchschnitt via de Morgan aus abzählbarer Vereinigung (Satz 1.31) und Komplement (Lemma 1.27)."
+    },
+    {
+      "dependent": "Korollar 1.32",
+      "prerequisite": "Lemma 1.27",
+      "page": 23,
+      "evidence": "Komplementbildung mittels Lemma 1.27."
+    },
+    {
+      "dependent": "Satz 1.34",
+      "prerequisite": "Lemma 1.30",
+      "page": 24,
+      "evidence": "„...erhalten wir für alle N ∈ ℕ aus der endlichen Additivität, der Monotonie und der σ-Subadditivität...“ (S. 24)"
+    },
+    {
+      "dependent": "Satz 1.34",
+      "prerequisite": "Satz 1.21",
+      "page": 24,
+      "evidence": "„...der Monotonie und der σ-Subadditivität des äußeren Lebesguemaßes...“ (S. 24)"
+    },
+    {
+      "dependent": "Satz 1.34",
+      "prerequisite": "Satz 1.31",
+      "page": 24,
+      "evidence": "Benutzt, dass ⋃_{n=1}^∞ A_n wieder messbar ist (Satz 1.31)."
+    },
+    {
+      "dependent": "Korollar 1.35",
+      "prerequisite": "Lemma 1.28",
+      "page": 25,
+      "evidence": "„...Vereinigung der (Jordan- und damit Lebesgue-)messbaren Quader Q̃_x mit rationalen Koordinaten.“ (S. 25)"
+    },
+    {
+      "dependent": "Korollar 1.35",
+      "prerequisite": "Satz 1.31",
+      "page": 25,
+      "evidence": "„...also ist U als abzählbare Vereinigung Lebesgue-messbarer [Mengen messbar].“ (S. 25)"
+    },
+    {
+      "dependent": "Korollar 1.35",
+      "prerequisite": "Lemma 1.27",
+      "page": 25,
+      "evidence": "Abgeschlossene Mengen als Komplemente offener Mengen (Lemma 1.27)."
+    },
+    {
+      "dependent": "Definition 1.37",
+      "prerequisite": "Lemma 1.36",
+      "page": 26,
+      "evidence": "„Damit ergibt die folgende Definition Sinn“ (Durchschnitt aller σ-Algebren nach Lemma 1.36)."
+    },
+    {
+      "dependent": "Definition 1.38",
+      "prerequisite": "Satz 1.34",
+      "page": 27,
+      "evidence": "„Das ergibt sich aus den Eigenschaften des äußeren Lebesguemaßes (Satz 1.21(i) und Satz 1.34).“ (S. 27)"
+    },
+    {
+      "dependent": "Satz 1.42",
+      "prerequisite": "Definition 1.39",
+      "page": 28,
+      "evidence": "„...woraus mittels σ-Additivität [eines Maßes] μ(Aₙ) ↗ μ(⋃ Aₖ) folgt.“ (S. 28)"
+    },
+    {
+      "dependent": "Satz 1.46",
+      "prerequisite": "Korollar 1.35",
+      "page": 30,
+      "evidence": "Nutzt Messbarkeit offener Uₙ (Korollar 1.35) und abzählbarer Schnitte (Korollar 1.32) in (ii) ⇒ (i)."
+    },
+    {
+      "dependent": "Satz 1.46",
+      "prerequisite": "Korollar 1.32",
+      "page": 30,
+      "evidence": "G_δ-Schnitt ⋂ Uₙ ist nach Korollar 1.32 messbar."
+    },
+    {
+      "dependent": "Satz 1.46",
+      "prerequisite": "Lemma 1.26",
+      "page": 30,
+      "evidence": "Restmenge N mit ℓ*d(N) = 0 ist nach Lemma 1.26 messbar."
+    },
+    {
+      "dependent": "Korollar 2.2",
+      "prerequisite": "Definition 2.1",
+      "page": 34,
+      "evidence": "Schreibt {f < c} = ⋃ {f ≤ c − 1/n} mittels Definition 2.1 und σ-Algebra-Axiomen."
+    },
+    {
+      "dependent": "Lemma 2.3",
+      "prerequisite": "Korollar 1.35",
+      "page": 34,
+      "evidence": "„...A = Ω ∩ C für eine abgeschlossene Menge C ⊂ ℝᵈ. Damit ist A Lebesgue-messbar.“ (S. 34)"
+    },
+    {
+      "dependent": "Satz 2.4",
+      "prerequisite": "Korollar 2.2",
+      "page": 35,
+      "evidence": "„Nach Korollar 2.2 ist f + g also messbar.“ (S. 35)"
+    },
+    {
+      "dependent": "Korollar 2.5",
+      "prerequisite": "Satz 2.4",
+      "page": 36,
+      "evidence": "„Die Messbarkeit ... folgt dann sofort wegen lim_{n→∞} fₙ = supₙ fₙ.“ (Satz 2.4(v), S. 36)"
+    },
+    {
+      "dependent": "Korollar 2.9",
+      "prerequisite": "Definition 2.7",
+      "page": 36,
+      "evidence": "Prüft {f ≤ c} direkt für einfache Funktion (2.2) bzw. über Satz 2.4."
+    },
+    {
+      "dependent": "Satz 2.13",
+      "prerequisite": "Definition 2.11",
+      "page": 38,
+      "evidence": "Konstruiert explizit Treppenfunktionen g_k ∈ T(Ω) mit g_k → f punktweise."
+    },
+    {
+      "dependent": "Satz 2.14",
+      "prerequisite": "Satz 1.42",
+      "page": 39,
+      "evidence": "Stetigkeit von außen für endliches Maß (Satz 1.42(ii)) auf E_{k,m} = ⋃_{n≥m} {|fₙ − f| ≥ 1/k}."
+    },
+    {
+      "dependent": "Satz 2.15",
+      "prerequisite": "Satz 1.46",
+      "page": 40,
+      "evidence": "Wählt zu messbarem A offenes U ⊃ A und kompaktes B ⊂ A (Regularität Satz 1.46 / Korollar 1.47)."
+    },
+    {
+      "dependent": "Satz 2.15",
+      "prerequisite": "Satz 2.13",
+      "page": 40,
+      "evidence": "„...approximierenden fₙ aus dem Beweis von Satz 2.13 für hinreichend große n...“ (S. 40)"
+    },
+    {
+      "dependent": "Satz 3.3",
+      "prerequisite": "Definition 3.1",
+      "page": 45,
+      "evidence": "Linearität, Monotonie und Normierung direkt aus der Definition 3.1 des Treppenintegrals."
+    },
+    {
+      "dependent": "Satz 3.6",
+      "prerequisite": "Definition 3.4",
+      "page": 46,
+      "evidence": "Nutzt Summe über Niveaumengen (Definition 3.4) und Stetigkeit von innen (Satz 1.42)."
+    },
+    {
+      "dependent": "Satz 3.6",
+      "prerequisite": "Satz 1.42",
+      "page": 47,
+      "evidence": "Wendet Maßstetigkeit von innen auf die wachsenden Mengen Bₙ ∩ {f = yₖ} an."
+    },
+    {
+      "dependent": "Satz 3.7",
+      "prerequisite": "Satz 1.34",
+      "page": 48,
+      "evidence": "Nutzt σ-Additivität von ℓ_d (Satz 1.34) auf {f = yₖ} ∩ Aₙ."
+    },
+    {
+      "dependent": "Satz 3.9",
+      "prerequisite": "Definition 3.8",
+      "page": 49,
+      "evidence": "„Da jedes der fₙ eine der Funktionen ist, die zum Supremum beitragen, ist ‚≥‘ klar.“ (S. 49)"
+    },
+    {
+      "dependent": "Satz 3.9",
+      "prerequisite": "Satz 3.6",
+      "page": 49,
+      "evidence": "„Der Satz 3.6 über die monotone Konvergenz für einfache Funktionen ... liefert dann ∫g = lim ∫gₙ ≤ lim ∫fₙ.“ (S. 49)"
+    },
+    {
+      "dependent": "Satz 3.11",
+      "prerequisite": "Satz 3.9",
+      "page": 50,
+      "evidence": "„Die hₙ bilden also eine im Sinne von Satz 3.9 h von unten approximierende Folge...“ (S. 50)"
+    },
+    {
+      "dependent": "Satz 3.12",
+      "prerequisite": "Satz 3.6",
+      "page": 50,
+      "evidence": "„...auf die Satz 3.6 anwendbar ist“ (Fall 1 für einfache Funktionen, S. 50)."
+    },
+    {
+      "dependent": "Satz 3.12",
+      "prerequisite": "Satz 2.13",
+      "page": 51,
+      "evidence": "Diagonalapproximation der fₙ durch einfache, nichtnegative Funktionen (Satz 2.13 / Bem. 3.10)."
+    },
+    {
+      "dependent": "Korollar 3.13",
+      "prerequisite": "Satz 3.12",
+      "page": 51,
+      "evidence": "Anwendung der Monotonen Konvergenz (Satz 3.12) auf Partialsummen."
+    },
+    {
+      "dependent": "Satz 3.14",
+      "prerequisite": "Satz 3.7",
+      "page": 52,
+      "evidence": "„Beweis. Übung (vgl. Satz 3.7).“ (S. 52, mittels Korollar 3.13)"
+    },
+    {
+      "dependent": "Satz 3.14",
+      "prerequisite": "Korollar 3.13",
+      "page": 52,
+      "evidence": "Vertauschung von Integral und Reihe f·1_{⋃ Aₙ} = ∑ f·1_{Aₙ} über Korollar 3.13."
+    },
+    {
+      "dependent": "Lemma 3.15",
+      "prerequisite": "Definition 3.8",
+      "page": 52,
+      "evidence": "Schließt aus ∫ f dℓ_d = 0 über Untersumme g = (1/k)1_{{f≥1/k}}, dass ℓ_d({f ≥ 1/k}) = 0."
+    },
+    {
+      "dependent": "Satz 3.17",
+      "prerequisite": "Definition 3.16",
+      "page": 53,
+      "evidence": "Direkt über Zerlegung f = f⁺ − f⁻ (Definition 3.16)."
+    },
+    {
+      "dependent": "Satz 3.17",
+      "prerequisite": "Satz 3.11",
+      "page": 53,
+      "evidence": "„...dank der positiven Linearität des Integrals für nicht negative [Funktionen].“ (S. 53)"
+    },
+    {
+      "dependent": "Satz 3.19",
+      "prerequisite": "Satz 3.17",
+      "page": 54,
+      "evidence": "Schließt aus |f| = f⁺ + f⁻ mittels Satz 3.17(i) auf Endlichkeit beider Teile."
+    },
+    {
+      "dependent": "Lemma 3.20",
+      "prerequisite": "Satz 3.17",
+      "page": 55,
+      "evidence": "Homogenität und Dreiecksungleichung aus Linearität (Satz 3.17) und Monotonie."
+    },
+    {
+      "dependent": "Lemma 3.21",
+      "prerequisite": "Satz 3.19",
+      "page": 55,
+      "evidence": "„Wir nutzen Satz 3.19 und die Definition des Integrals ∫_Ω |f| dℓ_d.“ (S. 55)"
+    },
+    {
+      "dependent": "Lemma 3.22",
+      "prerequisite": "Lemma 3.15",
+      "page": 56,
+      "evidence": "„...aus der Anwendung von Lemma 3.15“ (auf |f − g| und Nullmengen A±, S. 57)."
+    },
+    {
+      "dependent": "Lemma 3.23",
+      "prerequisite": "Lemma 3.21",
+      "page": 57,
+      "evidence": "Nutzt ℓ_d({|f| = ∞}) = 0 (Lemma 3.21(ii)) für reellwertige Repräsentanten."
+    },
+    {
+      "dependent": "Definition 3.24",
+      "prerequisite": "Lemma 3.23",
+      "page": 57,
+      "evidence": "„Dass es sich um einen Vektorraum handelt, folgt aus dem letzten Lemma...“ (S. 57)"
+    },
+    {
+      "dependent": "Korollar 3.25",
+      "prerequisite": "Lemma 3.15",
+      "page": 57,
+      "evidence": "„Die Definitheit ... ist gerade die aus Lemma 3.15 gefolgerte Aussage ||[f]||₁ = 0 ⇔ f ∼ 0.“ (S. 57)"
+    },
+    {
+      "dependent": "Korollar 3.25",
+      "prerequisite": "Lemma 3.20",
+      "page": 57,
+      "evidence": "„Nichtnegativität, Endlichkeit, Homogenität und Dreiecksungleichung erbt ||·||₁ direkt von |·|₁.“ (S. 57)"
+    },
+    {
+      "dependent": "Korollar 3.25",
+      "prerequisite": "Lemma 3.22",
+      "page": 57,
+      "evidence": "Repräsentantenunabhängigkeit aus Lemma 3.22."
+    },
+    {
+      "dependent": "Satz 3.28",
+      "prerequisite": "Satz 2.4",
+      "page": 59,
+      "evidence": "„Zu k ∈ ℕ definieren wir die nach Satz 2.4 Lebesgue-messbare Funktion g_k = inf_{n≥k} fₙ.“ (S. 59)"
+    },
+    {
+      "dependent": "Satz 3.28",
+      "prerequisite": "Satz 3.12",
+      "page": 59,
+      "evidence": "„Satz 3.12 über monotone Konvergenz liefert also: ∫ f dℓ_d = lim ∫ g_k dℓ_d ≤ lim inf ∫ fₙ dℓ_d.“ (S. 59)"
+    },
+    {
+      "dependent": "Korollar 3.29",
+      "prerequisite": "Satz 3.28",
+      "page": 60,
+      "evidence": "Fatou ohne Existenzannahme von lim fₙ, direkt wie Satz 3.28."
+    },
+    {
+      "dependent": "Lemma 3.30",
+      "prerequisite": "Korollar 3.29",
+      "page": 60,
+      "evidence": "„...wenden wir die Korollar-Variante des Lemmas von Fatou auf die nicht negativen Funktionen gₙ = fₙ − g an.“ (S. 60)"
+    },
+    {
+      "dependent": "Satz 3.31",
+      "prerequisite": "Satz 2.4",
+      "page": 61,
+      "evidence": "„Die Messbarkeit der punktweisen Grenzfunktion f ergibt sich aus Satz 2.4.“ (S. 61)"
+    },
+    {
+      "dependent": "Satz 3.31",
+      "prerequisite": "Satz 3.19",
+      "page": 61,
+      "evidence": "„Ferner sind die fₙ ... Lebesgue-integrierbar, da ihre Beträge integrierbar sind.“ (Satz 3.19, S. 61)"
+    },
+    {
+      "dependent": "Satz 3.31",
+      "prerequisite": "Lemma 3.30",
+      "page": 61,
+      "evidence": "„...erhalten aus den beiden Teilen des Lemmas [3.30] ... lim sup ∫fₙ ≤ ∫f ≤ lim inf ∫fₙ.“ (S. 61)"
+    },
+    {
+      "dependent": "Satz 3.32",
+      "prerequisite": "Satz 3.12",
+      "page": 63,
+      "evidence": "„Geschickte Anwendung des Satzes über monotone Konvergenz liefert auf gₙ ↗ g und hₙ ↘ h ...“ (S. 63)"
+    },
+    {
+      "dependent": "Satz 3.32",
+      "prerequisite": "Lemma 3.15",
+      "page": 63,
+      "evidence": "„0 = ∫_{[a,b]} (h − g) dℓ₁, also h = g fast überall.“ (Lemma 3.15, S. 63)"
+    },
+    {
+      "dependent": "Satz 3.33",
+      "prerequisite": "Satz 3.32",
+      "page": 64,
+      "evidence": "Nutzt Approximation der Riemannschen Ober-/Untersummen durch einfache Funktionen (wie Satz 3.32)."
+    },
+    {
+      "dependent": "Lemma 3.35",
+      "prerequisite": "Satz 3.17",
+      "page": 65,
+      "evidence": "Linearität des inneren und äußeren Integrals nach Satz 3.17."
+    },
+    {
+      "dependent": "Satz 3.37",
+      "prerequisite": "Lemma 3.35",
+      "page": 68,
+      "evidence": "„Die Behauptung folgt nun aus wiederholter Anwendung von Lemma 3.35 auf 1_{Q₁}, ..., 1_{Q_N}.“ (S. 68)"
+    },
+    {
+      "dependent": "Satz 3.37",
+      "prerequisite": "Lemma 3.36",
+      "page": 68,
+      "evidence": "„...nutzen dann Lemma 3.36 mit Bedingung (a) für 1_{Ω_k} ↗ 1_Ω [und] Bedingung (b) für G_δ-Mengen.“ (S. 68)"
+    },
+    {
+      "dependent": "Satz 3.37",
+      "prerequisite": "Satz 1.46",
+      "page": 68,
+      "evidence": "Beliebiges messbares Ω als G_δ minus Nullmenge über Regularität (Satz 1.46)."
+    },
+    {
+      "dependent": "Satz 3.38",
+      "prerequisite": "Satz 3.37",
+      "page": 69,
+      "evidence": "„Beweisidee. Die Behauptung gilt nach Satz 3.37 (I) für messbare Indikatorfunktionen...“ (S. 69)"
+    },
+    {
+      "dependent": "Satz 3.38",
+      "prerequisite": "Lemma 3.35",
+      "page": 69,
+      "evidence": "„...und dann dank Lemma 3.35 auch für (II) Treppenfunktionen“ und (IV) f = f⁺ − f⁻ (S. 69)"
+    },
+    {
+      "dependent": "Satz 3.38",
+      "prerequisite": "Lemma 3.36",
+      "page": 69,
+      "evidence": "„...durch Approximation 0 ≤ gₙ ↗ g und Lemma 3.36 unter Bedingung (a).“ (S. 69)"
+    },
+    {
+      "dependent": "Korollar 3.39",
+      "prerequisite": "Lemma 3.36",
+      "page": 70,
+      "evidence": "„Der Beweis ist praktisch identisch zu dem von Lemma 3.36 [ohne Beschränktheit].“ (S. 70)"
+    },
+    {
+      "dependent": "Korollar 3.40",
+      "prerequisite": "Satz 3.37",
+      "page": 70,
+      "evidence": "„Im Fall ℓ_{d+d'}(Ω) < ∞ handelt es sich gerade um Satz 3.37; andernfalls auf Ωₙ = Ω ∩ [−n, n]^{d+d'}.“ (S. 70)"
+    },
+    {
+      "dependent": "Korollar 3.40",
+      "prerequisite": "Satz 3.12",
+      "page": 71,
+      "evidence": "„...folgt dann einerseits aus dem Satz über monotone Konvergenz (angewandt auf mₙ ↗ m)...“ (S. 71)"
+    },
+    {
+      "dependent": "Satz 3.41",
+      "prerequisite": "Korollar 3.40",
+      "page": 71,
+      "evidence": "Schritt (I) erlaubt Mengen unendlichen Maßes via Korollar 3.40 (analog zu Satz 3.38)."
+    },
+    {
+      "dependent": "Satz 3.41",
+      "prerequisite": "Korollar 3.39",
+      "page": 71,
+      "evidence": "„Nun liefert Schritt (III) die Behauptung mittels Korollar 3.39.“ (S. 71)"
+    },
+    {
+      "dependent": "Korollar 3.42",
+      "prerequisite": "Satz 3.41",
+      "page": 71,
+      "evidence": "Wendet Satz 3.41 (Tonelli) auf |f| ≥ 0 an."
+    },
+    {
+      "dependent": "Korollar 3.42",
+      "prerequisite": "Satz 3.19",
+      "page": 71,
+      "evidence": "Endlichkeit von ∫ |f| liefert Integrierbarkeit von f (Satz 3.19)."
+    },
+    {
+      "dependent": "Korollar 3.42",
+      "prerequisite": "Satz 3.38",
+      "page": 71,
+      "evidence": "Für integrierbares f liefert Satz 3.38 (Fubini) die Vertauschbarkeit."
+    },
+    {
+      "dependent": "Lemma 3.43",
+      "prerequisite": "Satz 3.33",
+      "page": 72,
+      "evidence": "Überträgt klassische 1D-Substitutionsregel auf das Lebesgue-Integral (Satz 3.33)."
+    },
+    {
+      "dependent": "Satz 3.45",
+      "prerequisite": "Definition 3.44",
+      "page": 73,
+      "evidence": "Nutzt Stetigkeit und Invertierbarkeit von DΦ eines C¹-Diffeomorphismus (Definition 3.44)."
+    },
+    {
+      "dependent": "Satz 3.45",
+      "prerequisite": "Satz 3.38",
+      "page": 73,
+      "evidence": "„...über eine offene und damit messbare Menge können wir nun den Satz von Fubini nutzen.“ (S. 73)"
+    },
+    {
+      "dependent": "Satz 3.45",
+      "prerequisite": "Satz 3.31",
+      "page": 75,
+      "evidence": "„Satz 3.31 von der majorisierten Konvergenz liefert also ℓ*d(Φ(R)) ≤ ... ∫_R |det DΦ| dℓ_d.“ (S. 75)"
+    },
+    {
+      "dependent": "Satz 3.45",
+      "prerequisite": "Satz 3.12",
+      "page": 75,
+      "evidence": "„Die Behauptung für U folgt mit dem Satz über monotone Konvergenz und 1_{Ω∩Uₙ} ↗ 1_Ω.“ (S. 73–75)"
+    },
+    {
+      "dependent": "Satz 3.45",
+      "prerequisite": "Satz 1.46",
+      "page": 75,
+      "evidence": "Überträgt Messbarkeit und Maßschranke mittels Regularität (Satz 1.46) auf alle messbaren Ω ⊂ U."
+    },
+    {
+      "dependent": "Satz 3.46",
+      "prerequisite": "Satz 3.45",
+      "page": 76,
+      "evidence": "„(II) Satz 3.45 liefert nun die Aussage für Indikatorfunktionen messbarer Mengen.“ (S. 77)"
+    },
+    {
+      "dependent": "Satz 3.46",
+      "prerequisite": "Satz 3.9",
+      "page": 77,
+      "evidence": "„...einfacher messbarer Funktionen und Satz 3.9 auf der linken Seite sowie dem Satz über monotone Konvergenz...“ (S. 77)"
+    },
+    {
+      "dependent": "Satz 3.46",
+      "prerequisite": "Satz 3.12",
+      "page": 77,
+      "evidence": "„...sowie dem Satz über monotone Konvergenz für (fₙ ◦ Φ)|det DΦ| ↗ (f ◦ Φ)|det DΦ|.“ (S. 77)"
+    }
+  ],
+  "concept_relations": [
+    {
+      "from": "stage-measure",
+      "to": "stage-functions",
+      "kind": "spine",
+      "label": "Messbare Mengen $cal(M)_d$"
+    },
+    {
+      "from": "stage-functions",
+      "to": "stage-integral",
+      "kind": "spine",
+      "label": "Approximation durch $T(Omega)$"
+    },
+    {
+      "from": "stage-integral",
+      "to": "stage-convergence",
+      "kind": "spine",
+      "label": "$cal(L)^1 -> L^1, L^p$ & Konvergenz"
+    },
+    {
+      "from": "stage-convergence",
+      "to": "stage-prod",
+      "kind": "spine",
+      "label": "Produktmaße & Koordinatenwechsel"
+    },
+    {
+      "from": "sub-step",
+      "to": "sub-simple-nonneg",
+      "kind": "staircase",
+      "label": "$ell_d = +oo$ & Wert $+oo$ erlaubt"
+    },
+    {
+      "from": "sub-simple-nonneg",
+      "to": "sub-nonneg",
+      "kind": "staircase",
+      "label": "$sup$ über einfache $g <= f$"
+    },
+    {
+      "from": "sub-nonneg",
+      "to": "sub-signed",
+      "kind": "staircase",
+      "label": "$f = f^+ - f^-$"
+    },
+    {
+      "from": "Satz 1.12",
+      "to": "Definition 1.18",
+      "kind": "inclusion",
+      "label": "beschränkt & endlich $->$ abzählbare Überdeckungen"
+    },
+    {
+      "from": "Definition 1.18",
+      "to": "Definition 1.24",
+      "kind": "inclusion",
+      "label": "$ell_d^*$ nicht additiv $->$ Carathéodory-Filter $cal(M)_d$"
+    },
+    {
+      "from": "Satz 1.13",
+      "to": "Lemma 1.28",
+      "kind": "inclusion",
+      "label": "Jordan-messbar $subset cal(M)_d$"
+    },
+    {
+      "from": "Definition 1.37",
+      "to": "Definition 1.24",
+      "kind": "inclusion",
+      "label": "$cal(B)_d subset cal(M)_d subset.neq cal(P)(RR^d)$"
+    },
+    {
+      "from": "Definition 2.11",
+      "to": "Definition 2.7",
+      "kind": "inclusion",
+      "label": "$T(Omega) subset$ einfache Fktn. ($ell_d(A_n) < oo$)"
+    },
+    {
+      "from": "Definition 2.7",
+      "to": "Definition 2.1",
+      "kind": "inclusion",
+      "label": "einfache messbare $subset$ messbare Fktn."
+    },
+    {
+      "from": "Satz 3.38",
+      "to": "Satz 3.41",
+      "kind": "comparison",
+      "label": "Fubini ($f$ integr.) vs. Tonelli ($f >= 0$)"
+    },
+    {
+      "from": "Satz 3.33",
+      "to": "Definition 3.16",
+      "kind": "inclusion",
+      "label": "Riemann-integr. $subset$ Lebesgue-integr."
+    }
+  ],
+  "results": [
+    {
+      "id": "Satz 1.2",
+      "type": "Satz",
+      "name": "Vitali",
+      "chapter": 1,
+      "section": "1.1",
+      "page": 8,
+      "stage": "stage-measure",
+      "subgroup": "sub-obstruction",
+      "importance": "core",
+      "order": 2,
+      "inclusion_box": "set-power",
+      "summary": "Schweres Maßproblem auf $cal(P)(RR^d)$ ($d >= 1$) unlösbar",
+      "prerequisites": [
+        "$d >= 1$",
+        "Axiome aus Definition 1.1 (inkl. Auswahlaxiom)"
+      ],
+      "statement": "Das schwere Maßproblem für den $RR^d$ ist für $d >= 1$ nicht lösbar.",
+      "proof": "Beweis in Beispiel 5 (S. 25, nach Satz 1.34): Für $d = 1$ wählt man auf $[0,1]$ aus jeder Äquivalenzklasse bzgl. $x tilde y <==> x - y in QQ$ genau einen Repräsentanten (Auswahlaxiom) zur Vitali-Menge $A subset [0,1]$. Mit $QQ inter [0,1] = {q_n}_(n >= 1)$ und $A_n = q_n + A$ sind die $A_n$ paarweise disjunkt mit $[0,1] subset union.big_(n=1)^oo A_n subset [0,2]$. Translationsinvarianz (Satz 1.23(iii)) und Monotonie liefern $1 <= sum_(n=1)^oo a <= 2$ mit $a = mu(A)$, was sowohl für $a = 0$ als auch für $a > 0$ ein Widerspruch ist.",
+      "proved": true,
+      "role_note": "Zentrale Obstruktion: Zwingt uns, das Mengensystem von $cal(P)(RR^d)$ auf messbare Mengen $cal(M)_d$ einzuschränken.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 1.2",
+          "prerequisite": "Definition 1.1",
+          "page": 25,
+          "evidence": "„Wir haben nämlich nur die in Definition 1.1 verlangten Eigenschaften benutzt um einen Widerspruch herbei zu führen.“ (Bsp. 5, S. 25)"
+        },
+        {
+          "dependent": "Satz 1.2",
+          "prerequisite": "Satz 1.23",
+          "page": 25,
+          "evidence": "„Und schließlich sichert die Translationsinvarianz (Satz 1.23 (iii)) des äußeren Lebesguemaßes ℓ*₁(Aₙ) = ℓ*₁(A) für alle n.“ (S. 25)"
+        },
+        {
+          "dependent": "Satz 1.2",
+          "prerequisite": "Satz 1.21",
+          "page": 25,
+          "evidence": "„Zusammen erhalten wir aus der Monotonie des äußeren Lebesguemaßes: 1 ≤ ℓ*₁(⋃ Aₙ) ≤ 2.“ (S. 25)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 1.4",
+      "type": "Satz",
+      "name": "Banach-Tarski-Paradoxon",
+      "chapter": 1,
+      "section": "1.1",
+      "page": 9,
+      "stage": "stage-measure",
+      "subgroup": "sub-obstruction",
+      "importance": "core",
+      "order": 4,
+      "inclusion_box": "set-power",
+      "summary": "Inhaltsproblem für $d >= 3$ nicht lösbar (Zerlegungsparadoxon)",
+      "prerequisites": [
+        "$d >= 3$",
+        "beschränkte Mengen $A, tilde(A) subset RR^d$ mit nichtleerem Inneren"
+      ],
+      "statement": "Das Inhaltsproblem für den $RR^d$ ist für $d >= 3$ nicht lösbar. Genauer existieren zu gegebenen beschränkten Mengen $A, tilde(A) subset RR^d$ mit nichtleerem Inneren endlich viele Mengen $B_1, dots, B_n subset RR^d$ sowie starre Bewegungen $b_1, dots, b_n$ derart, dass\n$A = union.dot.big_(1 <= k <= n) B_k$ und $tilde(A) = union.dot.big_(1 <= k <= n) b_k(B_k)$.",
+      "proof": "Der Beweis geht deutlich über den Stoff der Höheren Analysis hinaus und wird im Skript nicht geführt.",
+      "proved": false,
+      "role_note": "Zeigt, dass selbst endliche Additivität ab Dimension 3 auf ganz $cal(P)(RR^d)$ scheitert.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Bemerkung 1.5",
+      "type": "Bemerkung",
+      "name": "Inhaltsproblem in Dimension 1 und 2",
+      "chapter": 1,
+      "section": "1.1",
+      "page": 9,
+      "stage": "stage-measure",
+      "subgroup": "sub-obstruction",
+      "importance": "supporting",
+      "order": 5,
+      "inclusion_box": "set-power",
+      "summary": "Für $d in {1, 2}$ lösbar, aber nicht eindeutig",
+      "prerequisites": [
+        "$d in {1, 2}$"
+      ],
+      "statement": "Für $d in {1, 2}$ ist das Inhaltsproblem für den $RR^d$ lösbar, aber nicht eindeutig lösbar. Um das Volumen allgemein zu verallgemeinern, schränkt man die Mengenfamilie kleiner als $cal(P)(RR^d)$ ein.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Zieht das Fazit aus 1.1: Einschränkung auf ein geeignetes System messbarer Mengen.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 1.7",
+      "type": "Satz",
+      "name": "Elementare Eigenschaften des Jordaninhalts",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 11,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "supporting",
+      "order": 2,
+      "summary": "Monotonie, Quadervolumen, $epsilon$-Approximation und Randlosigkeit",
+      "prerequisites": [
+        "$A, B subset RR^d$ beschränkt"
+      ],
+      "statement": "Für beschränkte Mengen $A, B subset RR^d$ gelten:\n(i) $0 <= lambda_*(A) <= lambda^*(A) < oo$\n(ii) Monotonie: $A subset B ==> lambda_*(A) <= lambda_*(B)$ und $lambda^*(A) <= lambda^*(B)$\n(iii) Beschränkte Quader sind Jordan-messbar mit Jordaninhalt gleich Kantenlängenprodukt\n(iv) $A$ Jordan-messbar $==> forall epsilon > 0 exists S_i in S_i(A), S_a in S_a(A) : op(\"vol\")_d (S_a) - op(\"vol\")_d (S_i) < epsilon$\n(v) Jede Jordan-Nullmenge ist Jordan-messbar\n(vi) $lambda_*(accent(A, circle)) = lambda_*(A)$ und $lambda^*(overline(A)) = lambda^*(A)$",
+      "proof": "ad (i): $S_1 subset A subset S_2$ liefert $op(\"vol\")_d (S_1) <= op(\"vol\")_d (S_2)$; ein umfassender Quader $Q supset A$ gibt Endlichkeit. (ii), (iv)–(vi): Übung; (iii) durch Vergleich innerer/äußerer Quader.",
+      "proved": true,
+      "role_note": "Sammelt die Grundeigenschaften und verbindet $lambda_*$ mit dem Inneren sowie $lambda^*$ mit dem Abschluss.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Lemma 1.8",
+      "type": "Lemma",
+      "name": "Würfelsummen-Approximation",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 13,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "supporting",
+      "order": 3,
+      "summary": "Gitterwürfel approximieren $lambda_*(A)$ von unten, $lambda^*(A)$ von oben",
+      "prerequisites": [
+        "$A subset RR^d$ beschränkt",
+        "innere/äußere Würfelsummen $n$-ter Stufe $A_n, overline(A)_n$"
+      ],
+      "statement": "Für jede beschränkte Menge $A subset RR^d$ gilt $op(\"vol\")_d (A_n) arrow.tr lambda_*(A)$ und $op(\"vol\")_d (overline(A)_n) arrow.br lambda^*(A)$.",
+      "proof": "Monotonie ist nach Konstruktion klar. Für ein $S in S_i(A)$ mit $op(\"vol\")_d (S) > lambda_*(A) - epsilon/2$ werden die Quader minimal auf Gitterkoordinaten $10^(-n) ZZ$ geschrumpft; analog für $lambda^*(A)$.",
+      "proved": true,
+      "role_note": "Diskretisiert den Jordaninhalt durch Gitterwürfel als technisches Hilfsmittel für Satz 1.11.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Lemma 1.9",
+      "type": "Lemma",
+      "name": "Strecke zum Rand",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 13,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "supporting",
+      "order": 4,
+      "summary": "Strecke von $x in U$ nach $y in.not U$ trifft Rand $partial U$",
+      "prerequisites": [
+        "$U subset RR^d$ offen",
+        "$x in U$, $y in.not U$"
+      ],
+      "statement": "Sind $U subset RR^d$ offen, $x in U$ und $y in.not U$, so enthält die Strecke $|x, y| = {(1-t)x + t y : 0 <= t <= 1}$ einen Randpunkt von $U$.",
+      "proof": "Setze $T := sup{t in [0,1] : |x, gamma(t)| subset U}$. Wegen Offenheit von $U$ liegt $gamma(T)$ nicht in $U$, aber in jeder Umgebung liegen Punkte $gamma(T - delta) in U$, also $gamma(T) in partial U$.",
+      "proved": true,
+      "role_note": "Topologisches Hilfslemma für konvexe Gitterwürfel in Lemma 1.10.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Lemma 1.10",
+      "type": "Lemma",
+      "name": "Konvexe Mengen und Rand",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 13,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "supporting",
+      "order": 5,
+      "summary": "Konvexes $C$ mit $A inter C != emptyset$: $C subset accent(A, circle)$ oder $C inter partial A != emptyset$",
+      "prerequisites": [
+        "$A subset RR^d$ beliebig",
+        "$C subset RR^d$ konvex mit $A inter C != emptyset$"
+      ],
+      "statement": "Sind $A subset RR^d$ beliebig und $C subset RR^d$ konvex mit $A inter C != emptyset$, so gilt genau eine der Aussagen:\n(i) $C subset accent(A, circle)$\n(ii) $C inter partial A != emptyset$",
+      "proof": "Schließen sich aus, da $partial A inter accent(A, circle) = emptyset$. Ist (i) falsch, liegt entweder $A inter C subset partial A$ oder $C$ enthält $x in accent(A, circle)$ und $y in.not accent(A, circle)$; Lemma 1.9 liefert dann einen Randpunkt von $accent(A, circle)$ (also von $A$) auf $|x,y| subset C$.",
+      "proved": true,
+      "role_note": "Trennt Würfel der äußeren Würfelsumme sauber in innere Würfel und Randwürfel.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 1.10",
+          "prerequisite": "Lemma 1.9",
+          "page": 14,
+          "evidence": "„Nach Lemma 1.9 enthält dann |x, y| ⊂ C (da C konvex) den für (ii) nötigen Randpunkt...“ (S. 14)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 1.11",
+      "type": "Satz",
+      "name": "Randzerlegung des Jordaninhalts",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 14,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "supporting",
+      "order": 6,
+      "summary": "$lambda_*(A) + lambda^*(partial A) = lambda^*(A)$ und Sub-/Superadditivität",
+      "prerequisites": [
+        "$A, B subset RR^d$ beschränkt"
+      ],
+      "statement": "Für beschränkte Mengen $A, B subset RR^d$ gilt:\n(i) $lambda_*(A) + lambda^*(partial A) = lambda^*(A)$\n(ii) Subadditivität: $lambda^*(A union B) <= lambda^*(A) + lambda^*(B)$\n(iii) $accent(A, circle) inter accent(B, circle) = emptyset ==> lambda_*(A union B) >= lambda_*(A) + lambda_*(B)$",
+      "proof": "ad (i): Nach Lemma 1.10 zerfällt die äußere Würfelsumme von $A$ in Würfel von $accent(A, circle)$ und von $partial A$; Grenzübergang $n -> oo$ mittels Lemma 1.8 (im Skript versehentlich als Satz 1.8 zitiert) und Satz 1.7(vi) liefert die Gleichung. (ii), (iii): Übung mit Würfelapproximationen.",
+      "proved": true,
+      "role_note": "Schlüsselidentität für das Randkriterium (Satz 1.12) und die Additivität (Satz 1.15).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 1.11",
+          "prerequisite": "Lemma 1.10",
+          "page": 14,
+          "evidence": "„Die zu W̄ₙ(A) gehörenden konvexen Würfel n-ter Stufe gehören nach Lemma 1.10 entweder zu Wₙ(Å) oder zu W̄ₙ(∂A).“ (S. 14)"
+        },
+        {
+          "dependent": "Satz 1.11",
+          "prerequisite": "Lemma 1.8",
+          "page": 14,
+          "evidence": "„Die Behauptung folgt dann sofort aus den Konvergenzen in [Lemma] 1.8 und Satz 1.7 (vi).“ (im Skript versehentlich als Satz 1.8, S. 14)"
+        },
+        {
+          "dependent": "Satz 1.11",
+          "prerequisite": "Satz 1.7",
+          "page": 14,
+          "evidence": "„...aus den Konvergenzen in Satz 1.8 und Satz 1.7 (vi).“ (S. 14)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 1.12",
+      "type": "Satz",
+      "name": "Randkriterium der Jordan-Messbarkeit",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 14,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "core",
+      "order": 7,
+      "summary": "$A$ Jordan-messbar $<==>$ $partial A$ ist Jordan-Nullmenge",
+      "prerequisites": [
+        "$A subset RR^d$ beschränkt"
+      ],
+      "statement": "Eine beschränkte Menge $A subset RR^d$ ist genau dann Jordan-messbar, wenn ihr Rand $partial A$ eine Jordan-Nullmenge ist ($lambda^*(partial A) = 0$).",
+      "proof": "Folgt unmittelbar aus Satz 1.11(i): $lambda_*(A) = lambda^*(A) <==> lambda^*(partial A) = 0$.",
+      "proved": true,
+      "role_note": "Geometrische Charakterisierung: Zeigt sofort, weshalb $QQ inter [0,1]$ nicht Jordan-messbar ist ($partial = [0,1]$).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 1.12",
+          "prerequisite": "Satz 1.11",
+          "page": 14,
+          "evidence": "„Beweis. Nach Satz 1.11 (i) gilt genau dann λ_*(A) = λ*(A) (Jordan-Messbarkeit) wenn λ*(∂A) = 0.“ (S. 14)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 1.13",
+      "type": "Satz",
+      "name": "Stabilität Jordan-messbarer Mengen",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 14,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "core",
+      "order": 8,
+      "summary": "$A union B$, $A inter B$, $A without B$ bleiben Jordan-messbar (Ring)",
+      "prerequisites": [
+        "$A, B subset RR^d$ Jordan-messbar"
+      ],
+      "statement": "Sind $A, B subset RR^d$ Jordan-messbar, so sind auch $A union B$, $A inter B$ und $A without B$ Jordan-messbar. Sie bilden somit einen Ring.",
+      "proof": "Die Ränder $partial(A union B)$, $partial(A inter B)$ und $partial(A without B)$ liegen in $partial A union partial B$. Mit $lambda^*(partial A union partial B) <= lambda^*(partial A) + lambda^*(partial B) = 0$ folgt die Aussage aus Satz 1.12.",
+      "proved": true,
+      "role_note": "Begründet die Ringstruktur der Jordan-messbaren Mengen.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 1.13",
+          "prerequisite": "Satz 1.12",
+          "page": 14,
+          "evidence": "„λ*(∂A ∪ ∂B) ≤ λ*(∂A) + λ*(∂B) = 0. Satz 1.12 liefert dann die Aussagen.“ (S. 14)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 1.15",
+      "type": "Satz",
+      "name": "Eigenschaften des Jordaninhalts",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 15,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "core",
+      "order": 10,
+      "summary": "Subadditivität, endliche Additivität und Ausschneideeigenschaft",
+      "prerequisites": [
+        "$A, B subset RR^d$ Jordan-messbar"
+      ],
+      "statement": "Für Jordan-messbare Mengen $A, B subset RR^d$ gelten:\n(i) Subadditivität: $lambda(A union B) <= lambda(A) + lambda(B)$\n(ii) Additivität: $accent(A, circle) inter accent(B, circle) = emptyset ==> lambda(A union B) = lambda(A) + lambda(B)$\n(iii) Ausschneideeigenschaft: $A subset B ==> lambda(B without A) = lambda(B) - lambda(A)$",
+      "proof": "Subadditivität folgt aus $lambda^*$; Additivität aus Satz 1.11(iii) und $lambda_* = lambda^* = lambda$; (iii) aus (ii) mit $B = A union.dot (B without A)$.",
+      "proved": true,
+      "role_note": "Zeigt, dass $lambda$ ein Inhalt (Definition 1.16) ist — aber eben nur endlich additiv und nur auf beschränkten Mengen.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 1.15",
+          "prerequisite": "Satz 1.11",
+          "page": 15,
+          "evidence": "„Für die Additivität (ii) nutzen wir Satz 1.11 (iii) und λ* = λ auf Jordan-messbaren Mengen.“ (S. 15)"
+        }
+      ]
+    },
+    {
+      "id": "Bemerkung 1.19",
+      "type": "Bemerkung",
+      "name": "Definitionsbereich und Wohldefiniertheit",
+      "chapter": 1,
+      "section": "1.3",
+      "page": 17,
+      "stage": "stage-measure",
+      "subgroup": "sub-outer",
+      "importance": "supporting",
+      "order": 3,
+      "summary": "$ell_d^* : cal(P)(RR^d) -> [0, +oo]$ auch für unbeschränkte Mengen",
+      "prerequisites": [
+        "Definition 1.18"
+      ],
+      "statement": "Durch abzählbare Überdeckungen ist $ell_d^* : cal(P)(RR^d) -> [0, +oo]$ auch für unbeschränkte Mengen wohldefiniert (Infimum nichtnegativer Summen, evtl. $+oo$).",
+      "proof": null,
+      "proved": false,
+      "role_note": "Erklärt, warum der Übergang von endlichen zu abzählbaren Überdeckungen die Beschränktheitsschranke des Jordaninhalts sprengt.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Bemerkung 1.20",
+      "type": "Bemerkung",
+      "name": "Rechnen in der erweiterten Zahlengerade",
+      "chapter": 1,
+      "section": "1.3",
+      "page": 17,
+      "stage": "stage-measure",
+      "subgroup": "sub-outer",
+      "importance": "supporting",
+      "order": 4,
+      "summary": "Rechenregeln mit $plus.minus oo$ in $overline(RR)$",
+      "prerequisites": [
+        "$x in RR$"
+      ],
+      "statement": "Festlegungen für $overline(RR) = RR union {-oo, +oo}$:\n1. $-oo < x < +oo$ für alle $x in RR$\n2. $x + oo = +oo$ und $x - oo = -oo$ für $x in RR$\n3. $(+oo) dot x = +oo$ für $x in (0, oo)$ (und $0 dot (plus.minus oo) = 0$)\n4. $-oo + oo$ ist nicht definiert",
+      "proof": null,
+      "proved": false,
+      "role_note": "Setzt die arithmetischen Konventionen für Maß- und Integralwerte in $[0, +oo]$ bzw. $overline(RR)$.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 1.21",
+      "type": "Satz",
+      "name": "Grundeigenschaften des äußeren Lebesguemaßes",
+      "chapter": 1,
+      "section": "1.3",
+      "page": 17,
+      "stage": "stage-measure",
+      "subgroup": "sub-outer",
+      "importance": "core",
+      "order": 5,
+      "summary": "$ell_d^*(emptyset) = 0$, Monotonie und $sigma$-Subadditivität",
+      "prerequisites": [
+        "$d in NN$",
+        "$A, B, A_1, A_2, dots subset RR^d$"
+      ],
+      "statement": "Für $d in NN$ gelten:\n(i) $ell_d^*(emptyset) = 0$\n(ii) Monotonie: $A subset B subset RR^d ==> ell_d^*(A) <= ell_d^*(B)$\n(iii) $sigma$-Subadditivität: $ell_d^*(union.big_(n >= 1) A_n) <= sum_(n=1)^oo ell_d^*(A_n)$",
+      "proof": "ad (i): $(0, 1/k]^d$ überdeckt $emptyset$ mit Volumen $k^(-d) -> 0$. ad (ii): Jede Überdeckung von $B$ überdeckt $A$. ad (iii): Zu jedem $A_n$ Überdeckung mit Summe $< ell_d^*(A_n) + epsilon 2^(-n)$ wählen und Doppelreihe aufsummieren.",
+      "proved": true,
+      "role_note": "Zeigt, dass $ell_d^*$ ein äußeres Maß im Sinne von Definition 1.22 ist.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 1.23",
+      "type": "Satz",
+      "name": "Jordan-Vergleich, Normierung und Translationsinvarianz",
+      "chapter": 1,
+      "section": "1.3",
+      "page": 18,
+      "stage": "stage-measure",
+      "subgroup": "sub-outer",
+      "importance": "core",
+      "order": 7,
+      "summary": "$lambda_* <= ell_d^* <= lambda^*$, Quader-Normierung und Translationsinvarianz",
+      "prerequisites": [
+        "$A subset RR^d$",
+        "beschränkter Quader $Q subset RR^d$",
+        "$x in RR^d$"
+      ],
+      "statement": "(i) Ist $A subset RR^d$ beschränkt, gilt $lambda_*(A) <= ell_d^*(A) <= lambda^*(A)$\n(ii) Normierung: Für beschränkte Quader $Q subset RR^d$ gilt $ell_d^*(Q) = op(\"vol\")_d (Q)$\n(iii) Translationsinvarianz: $ell_d^*(x + A) = ell_d^*(A)$ für alle $A subset RR^d$ und $x in RR^d$",
+      "proof": "ad (i): Überdeckungen in $S_a(A)$ leicht auf halboffene Quader vergrößern gibt $ell_d^* <= lambda^*$; für $lambda_* <= ell_d^*$ nutzt man Kompaktheit von Teilquadern $S in S_i(A)$ und vergrößert überdeckende halboffene Quader auf offene Quader (Heine-Borel). (ii) folgt aus (i) und Satz 1.7(iii); (iii) ist Übung.",
+      "proved": true,
+      "role_note": "Verankert $ell_d^*$ am klassischen Quadervolumen und verbindet es mit dem Jordaninhalt — noch fehlt die $sigma$-Additivität.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 1.23",
+          "prerequisite": "Satz 1.7",
+          "page": 18,
+          "evidence": "Nutzt Jordan-Messbarkeit und Volumen von Quadern (Satz 1.7 (iii)) für (ii) Normierung."
+        }
+      ]
+    },
+    {
+      "id": "Bemerkung 1.25",
+      "type": "Bemerkung",
+      "name": "Hinreichende Ungleichung bei Carathéodory",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 20,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "supporting",
+      "order": 2,
+      "inclusion_box": "set-measurable",
+      "summary": "Nur $ell_d^*(B) >= ell_d^*(B inter A) + ell_d^*(B without A)$ zu prüfen",
+      "prerequisites": [
+        "Subadditivität von $ell_d^*$ (Satz 1.21)"
+      ],
+      "statement": "Da $ell_d^*(B) <= ell_d^*(B inter A) + ell_d^*(B without A)$ immer aus der Subadditivität folgt, muss zum Nachweis der Messbarkeit nur $>=$ geprüft werden.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Vereinfacht alle folgenden Messbarkeitsbeweise.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Lemma 1.26",
+      "type": "Lemma",
+      "name": "Nullmengen sind messbar",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 20,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "supporting",
+      "order": 3,
+      "inclusion_box": "set-measurable",
+      "summary": "Jedes $A subset RR^d$ mit $ell_d^*(A) = 0$ ist Lebesgue-messbar",
+      "prerequisites": [
+        "$A subset RR^d$ mit $ell_d^*(A) = 0$"
+      ],
+      "statement": "Jede Menge $A subset RR^d$ mit $ell_d^*(A) = 0$ (Lebesgue-Nullmenge) ist Lebesgue-messbar; insbesondere ist $emptyset in cal(M)_d$.",
+      "proof": "Wegen $B inter A subset A$ und $B without A subset B$ liefert die Monotonie $ell_d^*(B) >= 0 + ell_d^*(B without A) = ell_d^*(B inter A) + ell_d^*(B without A)$.",
+      "proved": true,
+      "role_note": "Sichert $emptyset in cal(M)_d$ und garantiert bereits implizit die Vollständigkeit.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 1.26",
+          "prerequisite": "Definition 1.24",
+          "page": 20,
+          "evidence": "„...ergibt die Monotonie des äußeren Lebesguemaßes: ℓ*d(B) ≥ 0 + ℓ*d(B\\A) = ℓ*d(B∩A) + ℓ*d(B\\A).“ (S. 20)"
+        }
+      ]
+    },
+    {
+      "id": "Lemma 1.27",
+      "type": "Lemma",
+      "name": "Komplementstabilität",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 20,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "supporting",
+      "order": 4,
+      "inclusion_box": "set-measurable",
+      "summary": "$A in cal(M)_d ==> A^c = RR^d without A in cal(M)_d$",
+      "prerequisites": [
+        "$A subset RR^d$ Lebesgue-messbar"
+      ],
+      "statement": "Ist $A subset RR^d$ Lebesgue-messbar, so ist auch $A^c = RR^d without A$ Lebesgue-messbar (insbesondere $RR^d = emptyset^c in cal(M)_d$).",
+      "proof": "Unmittelbar aus der Symmetrie von (1.1): $ell_d^*(B inter A) + ell_d^*(B inter A^c) = ell_d^*(B inter A^c) + ell_d^*(B inter (A^c)^c)$.",
+      "proved": true,
+      "role_note": "Zweites Axiom einer $sigma$-Algebra für $cal(M)_d$.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 1.27",
+          "prerequisite": "Definition 1.24",
+          "page": 20,
+          "evidence": "„Das ergibt sich sofort aus der Definition, denn ℓ*d(B) = ℓ*d(B∩A) + ℓ*d(B∩Aᶜ).“ (S. 20)"
+        }
+      ]
+    },
+    {
+      "id": "Lemma 1.28",
+      "type": "Lemma",
+      "name": "Jordan-messbar impliziert Lebesgue-messbar",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 20,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "core",
+      "order": 5,
+      "inclusion_box": "set-jordan",
+      "summary": "Jede Jordan-messbare Menge ist Lebesgue-messbar",
+      "prerequisites": [
+        "$A subset RR^d$ Jordan-messbar"
+      ],
+      "statement": "Jede Jordan-messbare Menge $A subset RR^d$ ist Lebesgue-messbar.",
+      "proof": "Zu $B subset RR^d$ wähle Überdeckung $B subset union.big Q_k$ mit $sum op(\"vol\")_d (Q_k) < ell_d^*(B) + epsilon$. Nach Satz 1.13 sind $Q_k inter A$ und $Q_k without A$ Jordan-messbar; Additivität des Jordaninhalts (Satz 1.15(ii)) und $sigma$-Subadditivität von $ell_d^*$ liefern $ell_d^*(B inter A) + ell_d^*(B without A) <= ell_d^*(B) + epsilon$.",
+      "proved": true,
+      "role_note": "Schlägt die Brücke von Stufe 1.2 zu 1.4: Das Lebesguemaß erweitert den Jordaninhalt echt.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 1.28",
+          "prerequisite": "Satz 1.13",
+          "page": 21,
+          "evidence": "„Für jedes k sind dann nach Satz 1.13 auch Q_k ∩ A und Q_k \\ A Jordan-messbar...“ (S. 21)"
+        },
+        {
+          "dependent": "Lemma 1.28",
+          "prerequisite": "Satz 1.15",
+          "page": 21,
+          "evidence": "„...und anschließend die Additivität des Jordaninhalts (Satz 1.15(ii)) für jedes k.“ (S. 21)"
+        }
+      ]
+    },
+    {
+      "id": "Lemma 1.29",
+      "type": "Lemma",
+      "name": "Endliche Mengenoperationen in $cal(M)_d$",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 21,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "supporting",
+      "order": 6,
+      "inclusion_box": "set-measurable",
+      "summary": "$A_1 union A_2$, $A_1 inter A_2$, $A_1 without A_2$ sind messbar",
+      "prerequisites": [
+        "$A_1, A_2 subset RR^d$ Lebesgue-messbar"
+      ],
+      "statement": "Sind $A_1, A_2 subset RR^d$ Lebesgue-messbar, so sind auch $A_1 union A_2$, $A_1 inter A_2$ und $A_1 without A_2$ Lebesgue-messbar.",
+      "proof": "Testmenge $B$ wird erst mit $A_1$, dann $B inter A_1^c$ mit $A_2$ gespalten; Subadditivität liefert $ell_d^*(B) >= ell_d^*(B inter (A_1 union A_2)) + ell_d^*(B inter (A_1 union A_2)^c)$. Schnitt und Differenz folgen mit Lemma 1.27.",
+      "proved": true,
+      "role_note": "Zeigt, dass $cal(M)_d$ zumindest eine Algebra ist und bereitet Satz 1.31 vor.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 1.29",
+          "prerequisite": "Definition 1.24",
+          "page": 21,
+          "evidence": "Spaltet Testmenge B zweimal mittels Definition 1.24 für A₁ und A₂."
+        },
+        {
+          "dependent": "Lemma 1.29",
+          "prerequisite": "Lemma 1.27",
+          "page": 21,
+          "evidence": "Schnitt und Differenz ergeben sich aus Vereinigung und Komplement (Lemma 1.27)."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 1.30",
+      "type": "Lemma",
+      "name": "Endliche Additivität auf $cal(M)_d$",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 22,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "supporting",
+      "order": 7,
+      "inclusion_box": "set-measurable",
+      "summary": "$ell_d^*$ ist auf disjunkten messbaren Mengen endlich additiv",
+      "prerequisites": [
+        "paarweise disjunkte $A_1, dots, A_n in cal(M)_d$"
+      ],
+      "statement": "Das äußere Lebesguemaß $ell_d^*$ ist auf paarweise disjunkten Lebesgue-messbaren Mengen endlich additiv.",
+      "proof": "Für disjunkte $A_1, A_2 in cal(M)_d$ setzt man in Definition 1.24 für $A_2$ die Testmenge $B = A_1 union A_2$ ein; Induktion liefert den Fall von $n$ Mengen.",
+      "proved": true,
+      "role_note": "Liefert die endliche Additivität als Zwischenschritt für die $sigma$-Additivität in Satz 1.34.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 1.30",
+          "prerequisite": "Definition 1.24",
+          "page": 22,
+          "evidence": "„...liefert die Testmenge B = A₁ ∪ A₂ für die Messbarkeit von A₂: ℓ*d(A₁ ∪ A₂) = ...“ (S. 22)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 1.31",
+      "type": "Satz",
+      "name": "Abzählbare Vereinigungen sind messbar",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 22,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "core",
+      "order": 8,
+      "inclusion_box": "set-measurable",
+      "summary": "$union.big_(n >= 1) A_n in cal(M)_d$ für messbare $A_n$",
+      "prerequisites": [
+        "$A_1, A_2, dots subset RR^d$ Lebesgue-messbar"
+      ],
+      "statement": "Die Vereinigung abzählbar unendlich vieler Lebesgue-messbarer Mengen ist wieder Lebesgue-messbar.",
+      "proof": "Für paarweise disjunkte $A_n$ testet man induktiv mit $B inter union.big_(n=1)^N A_n$ und erhält $ell_d^*(B) >= sum_(n=1)^N ell_d^*(B inter A_n) + ell_d^*(B without union.big_(n=1)^oo A_n)$; Grenzübergang $N -> oo$ und $sigma$-Subadditivität liefern Messbarkeit. Nicht-disjunkte $A_n$ werden mittels Lemma 1.29 disjunktiert.",
+      "proved": true,
+      "role_note": "Herzstück für die $sigma$-Algebra-Eigenschaft von $cal(M)_d$.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 1.31",
+          "prerequisite": "Lemma 1.29",
+          "page": 23,
+          "evidence": "„Mit den de-Morganschen Regeln und Lemma 1.29 erhalten wir sofort [die Disjunktierung]...“ (S. 23)"
+        }
+      ]
+    },
+    {
+      "id": "Korollar 1.32",
+      "type": "Korollar",
+      "name": "Abzählbare Durchschnitte",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 23,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "supporting",
+      "order": 9,
+      "inclusion_box": "set-measurable",
+      "summary": "$inter.big_(n >= 1) A_n in cal(M)_d$ für messbare $A_n$",
+      "prerequisites": [
+        "$A_1, A_2, dots in cal(M)_d$"
+      ],
+      "statement": "Der Durchschnitt abzählbar vieler Lebesgue-messbarer Mengen ist Lebesgue-messbar.",
+      "proof": "Mit de Morgan $inter.big A_n = (union.big A_n^c)^c$ direkt aus Lemma 1.27 und Satz 1.31.",
+      "proved": true,
+      "role_note": "Vervollständigt die Stabilitätsregeln für abzählbare Mengenoperationen.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 1.32",
+          "prerequisite": "Satz 1.31",
+          "page": 23,
+          "evidence": "Abzählbarer Durchschnitt via de Morgan aus abzählbarer Vereinigung (Satz 1.31) und Komplement (Lemma 1.27)."
+        },
+        {
+          "dependent": "Korollar 1.32",
+          "prerequisite": "Lemma 1.27",
+          "page": 23,
+          "evidence": "Komplementbildung mittels Lemma 1.27."
+        }
+      ]
+    },
+    {
+      "id": "Satz 1.34",
+      "type": "Satz",
+      "name": "$sigma$-Additivität auf $cal(M)_d$",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 24,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "core",
+      "order": 11,
+      "inclusion_box": "set-measurable",
+      "summary": "$ell_d^*$ ist auf paarweise disjunkten $A_n in cal(M)_d$ $sigma$-additiv",
+      "prerequisites": [
+        "paarweise disjunkte $A_1, A_2, dots in cal(M)_d$"
+      ],
+      "statement": "Das äußere Lebesguemaß $ell_d^*$ ist auf Lebesgue-messbaren Mengen $sigma$-additiv:\n$ell_d^*(union.dot.big_(n=1)^oo A_n) = sum_(n=1)^oo ell_d^*(A_n)$.",
+      "proof": "Für jedes $N in NN$ liefern endliche Additivität (Lemma 1.30), Monotonie und $sigma$-Subadditivität (Satz 1.21): $sum_(n=1)^N ell_d^*(A_n) = ell_d^*(union.big_(n=1)^N A_n) <= ell_d^*(union.big_(n=1)^oo A_n) <= sum_(n=1)^oo ell_d^*(A_n)$; der Grenzübergang $N -> oo$ schließt den Beweis.",
+      "proved": true,
+      "role_note": "Durchbruch: Auf $cal(M)_d$ werden alle Axiome des Maßproblems außer der vollen Potenzmenge erfüllt.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 1.34",
+          "prerequisite": "Lemma 1.30",
+          "page": 24,
+          "evidence": "„...erhalten wir für alle N ∈ ℕ aus der endlichen Additivität, der Monotonie und der σ-Subadditivität...“ (S. 24)"
+        },
+        {
+          "dependent": "Satz 1.34",
+          "prerequisite": "Satz 1.21",
+          "page": 24,
+          "evidence": "„...der Monotonie und der σ-Subadditivität des äußeren Lebesguemaßes...“ (S. 24)"
+        },
+        {
+          "dependent": "Satz 1.34",
+          "prerequisite": "Satz 1.31",
+          "page": 24,
+          "evidence": "Benutzt, dass ⋃_{n=1}^∞ A_n wieder messbar ist (Satz 1.31)."
+        }
+      ]
+    },
+    {
+      "id": "Korollar 1.35",
+      "type": "Korollar",
+      "name": "Offene und abgeschlossene Mengen",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 25,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "core",
+      "order": 12,
+      "inclusion_box": "set-borel",
+      "summary": "Alle offenen und abgeschlossenen Mengen im $RR^d$ sind in $cal(M)_d$",
+      "prerequisites": [
+        "offene oder abgeschlossene Teilmenge des $RR^d$"
+      ],
+      "statement": "Alle offenen und alle abgeschlossenen Teilmengen des $RR^d$ sind Lebesgue-messbar.",
+      "proof": "Jede offene Menge $U subset RR^d$ ist abzählbare Vereinigung kompakter Quader mit rationalen Eckpunkten (Jordan- und nach Lemma 1.28 Lebesgue-messbar), also nach Satz 1.31 messbar; abgeschlossene Mengen folgen als Komplemente per Lemma 1.27.",
+      "proved": true,
+      "role_note": "Begründet die Inklusion $cal(B)_d subset.eq cal(M)_d$ für die Borelsche $sigma$-Algebra.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 1.35",
+          "prerequisite": "Lemma 1.28",
+          "page": 25,
+          "evidence": "„...Vereinigung der (Jordan- und damit Lebesgue-)messbaren Quader Q̃_x mit rationalen Koordinaten.“ (S. 25)"
+        },
+        {
+          "dependent": "Korollar 1.35",
+          "prerequisite": "Satz 1.31",
+          "page": 25,
+          "evidence": "„...also ist U als abzählbare Vereinigung Lebesgue-messbarer [Mengen messbar].“ (S. 25)"
+        },
+        {
+          "dependent": "Korollar 1.35",
+          "prerequisite": "Lemma 1.27",
+          "page": 25,
+          "evidence": "Abgeschlossene Mengen als Komplemente offener Mengen (Lemma 1.27)."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 1.36",
+      "type": "Lemma",
+      "name": "Durchschnitt von $sigma$-Algebren",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 26,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "supporting",
+      "order": 13,
+      "inclusion_box": "set-borel",
+      "summary": "Beliebiger Durchschnitt von $sigma$-Algebren ist wieder $sigma$-Algebra",
+      "prerequisites": [
+        "Familie ${cal(F)_alpha : alpha in I}$ von $sigma$-Algebren über $Omega$"
+      ],
+      "statement": "Der Durchschnitt $inter.big_(alpha in I) cal(F)_alpha$ beliebig vieler $sigma$-Algebren über derselben Grundmenge $Omega$ ist wieder eine $sigma$-Algebra.",
+      "proof": "Alle drei Axiome ($emptyset$, Komplement, abzählbare Vereinigung) vererben sich unmittelbar von jedem $cal(F)_alpha$ auf den Durchschnitt.",
+      "proved": true,
+      "role_note": "Rechtfertigt die Definition der erzeugten $sigma$-Algebra $sigma(cal(G))$.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Bemerkung 1.40",
+      "type": "Bemerkung",
+      "name": "Abstrakter Satz von Carathéodory",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 28,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "supporting",
+      "order": 3,
+      "summary": "Jedes äußere Maß $mu^*$ liefert via Carathéodory einen Maßraum",
+      "prerequisites": [
+        "äußeres Maß $mu^* : cal(P)(Omega) -> [0, +oo]$"
+      ],
+      "statement": "Für jedes äußere Maß $mu^*$ über $Omega$ bilden die Carathéodory-messbaren Mengen eine $sigma$-Algebra, auf der $mu^*$ ein Maß definiert.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Zeigt die Allgemeingültigkeit der Konstruktionsmethode aus 1.4.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 1.42",
+      "type": "Satz",
+      "name": "Stetigkeit des Maßes",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 28,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "core",
+      "order": 5,
+      "summary": "Stetigkeit von innen ($A_n arrow.tr$) und außen ($A_n arrow.br$ bei $mu(A_1)<oo$)",
+      "prerequisites": [
+        "Maßraum $(Omega, cal(F), mu)$",
+        "isotone bzw. antitone Folge $(A_n)_n$ in $cal(F)$"
+      ],
+      "statement": "In einem Maßraum $(Omega, cal(F), mu)$ gelten:\n(i) Stetigkeit von innen: Für isotone $A_n subset A_(n+1)$ gilt $mu(A_n) arrow.tr mu(union.big_(n >= 1) A_n)$\n(ii) Stetigkeit von außen: Für antitone $A_n supset A_(n+1)$ mit $mu(A_1) < oo$ gilt $mu(A_n) arrow.br mu(inter.big_(n >= 1) A_n)$",
+      "proof": "ad (i): Disjunktierung $tilde(A)_1 = A_1$, $tilde(A)_(n+1) = A_(n+1) without A_n$ und $sigma$-Additivität von $mu$ (Definition 1.39). ad (ii): Übung durch Komplementbildung in $A_1$.",
+      "proved": true,
+      "role_note": "Erstes zentrales Grenzwert-Werkzeug für Maße, analog zu den Konvergenzsätzen für Integrale.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 1.42",
+          "prerequisite": "Definition 1.39",
+          "page": 28,
+          "evidence": "„...woraus mittels σ-Additivität [eines Maßes] μ(Aₙ) ↗ μ(⋃ Aₖ) folgt.“ (S. 28)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 1.44",
+      "type": "Satz",
+      "name": "Konstruktion der Vervollständigung",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 29,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "supporting",
+      "order": 7,
+      "summary": "Jeder Maßraum lässt sich zu $(Omega, hat(cal(F)), hat(mu))$ vervollständigen",
+      "prerequisites": [
+        "Maßraum $(Omega, cal(F), mu)$"
+      ],
+      "statement": "Mit $hat(cal(F)) = {A union B : A in cal(F), B subset N in cal(F) \" mit \" mu(N) = 0}$ ist $hat(cal(F))$ eine $sigma$-Algebra mit $cal(F) subset hat(cal(F))$, und $hat(mu)(A union B) := mu(A)$ definiert ein vollständiges Maß.",
+      "proof": "Abgeschlossenheit von $hat(cal(F))$ unter Komplement (mittels $(A union B)^c = (A^c inter N^c) union (A^c inter (N without B))$) und abzählbaren Vereinigungen; Maßeigenschaft als Übung.",
+      "proved": true,
+      "role_note": "Erklärt abstrakt den Zusammenhang zwischen Borel-Maß und seinem vollständigen Pendant.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 1.46",
+      "type": "Satz",
+      "name": "Regularität Lebesgue-messbarer Mengen",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 30,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "core",
+      "order": 9,
+      "summary": "$A in cal(M)_d$ $<==>$ Approximation durch offene $U supset A$ bzw. abg. $C subset A$",
+      "prerequisites": [
+        "$A subset RR^d$"
+      ],
+      "statement": "Für $A subset RR^d$ sind äquivalent:\n(i) $A in cal(M)_d$\n(ii) $forall epsilon > 0 exists U supset A \" offen mit \" ell_d^*(U without A) <= epsilon$\n(iii) $forall epsilon > 0 exists C subset A \" abgeschlossen mit \" ell_d^*(A without C) <= epsilon$",
+      "proof": "(i)$==> $(ii): Für $ell_d^*(A) < oo$ Quaderüberdeckung zu offenen Quadern aufblasen ($sum 2^(-k) epsilon/2$); für unendliches Maß mit $[-n,n]^d$ zerlegen und aufsummieren. (ii)$==> $(i): $U_n$ mit $ell_d^*(U_n without A) <= 1/n$ gibt $A = (inter.big U_n) without N$ mit Nullmenge $N$ (Korollar 1.35, 1.32, Lemma 1.26, 1.29). (i)$<==>$(iii) durch Komplemente (Lemma 1.27).",
+      "proved": true,
+      "role_note": "Abschluss von Kapitel 1: Zeigt, dass messbare Mengen fast offen/abgeschlossen sind — Schlüssel für Lusin (Satz 2.15).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 1.46",
+          "prerequisite": "Korollar 1.35",
+          "page": 30,
+          "evidence": "Nutzt Messbarkeit offener Uₙ (Korollar 1.35) und abzählbarer Schnitte (Korollar 1.32) in (ii) ⇒ (i)."
+        },
+        {
+          "dependent": "Satz 1.46",
+          "prerequisite": "Korollar 1.32",
+          "page": 30,
+          "evidence": "G_δ-Schnitt ⋂ Uₙ ist nach Korollar 1.32 messbar."
+        },
+        {
+          "dependent": "Satz 1.46",
+          "prerequisite": "Lemma 1.26",
+          "page": 30,
+          "evidence": "Restmenge N mit ℓ*d(N) = 0 ist nach Lemma 1.26 messbar."
+        }
+      ]
+    },
+    {
+      "id": "Korollar 1.47",
+      "type": "Korollar",
+      "name": "Äußere und innere Regularität des Lebesguemaßes",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 31,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "supporting",
+      "order": 10,
+      "summary": "$ell_d(A) = inf_{U supset A} ell_d(U) = sup_{K subset A} ell_d(K)$",
+      "prerequisites": [
+        "$A in cal(M)_d$"
+      ],
+      "statement": "Für $A in cal(M)_d$ gilt:\n$ell_d(A) = inf{ell_d(U) : U supset A \" offen\"} = sup{ell_d(C) : C subset A \" abg.\"} = sup{ell_d(K) : K subset A \" kompakt\"}$.",
+      "proof": "Übung (folgt aus Satz 1.46 und Ausschöpfung durch $[-n,n]^d$ für Kompakta).",
+      "proved": true,
+      "role_note": "Liefert die quantitative Approximationsformel für $ell_d(A)$.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Korollar 1.48",
+      "type": "Korollar",
+      "name": "Beidseitige Einschließung",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 31,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "supporting",
+      "order": 11,
+      "summary": "$A in cal(M)_d <==> forall epsilon > 0 exists C subset A subset U : ell_d(U without C) <= epsilon$",
+      "prerequisites": [
+        "$A subset RR^d$"
+      ],
+      "statement": "$A subset RR^d$ ist genau dann Lebesgue-messbar, wenn zu jedem $epsilon > 0$ eine offene Menge $U supset A$ und eine abgeschlossene Menge $C subset A$ mit $ell_d(U without C) <= epsilon$ existieren.",
+      "proof": "Übung (Kombination aus Satz 1.46(ii) und (iii)).",
+      "proved": true,
+      "role_note": "Kompakte Sandwich-Charakterisierung der Lebesgue-Messbarkeit.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Korollar 2.2",
+      "type": "Korollar",
+      "name": "Äquivalente Niveaumengen-Kriterien",
+      "chapter": 2,
+      "section": "2.1",
+      "page": 34,
+      "stage": "stage-functions",
+      "subgroup": "sub-levelsets",
+      "importance": "supporting",
+      "order": 2,
+      "inclusion_box": "fn-measurable",
+      "summary": "Äquivalenz von ${f <= c}$, ${f < c}$, ${f >= c}$, ${f > c} in cal(M)_d$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f : Omega -> overline(RR)$"
+      ],
+      "statement": "Für $Omega in cal(M)_d$ und $f : Omega -> overline(RR)$ sind äquivalent:\n(i) $f$ ist Lebesgue-messbar (${f <= c} in cal(M)_d$)\n(ii) ${x in Omega : f(x) < c} in cal(M)_d$ für alle $c in RR$\n(iii) ${x in Omega : f(x) >= c} in cal(M)_d$ für alle $c in RR$\n(iv) ${x in Omega : f(x) > c} in cal(M)_d$ für alle $c in RR$",
+      "proof": "Urbilder vertauschen mit Vereinigung, Durchschnitt und Komplement: ${f < c} = union.big_(n >= 1) {f <= c - 1/n}$, ${f >= c} = {f < c}^c$, ${f > c} = {f <= c}^c$, ${f <= c} = inter.big_(n >= 1) {f < c + 1/n}$ (über $cal(M)_d$ als $sigma$-Algebra).",
+      "proved": true,
+      "role_note": "Flexibles Werkzeug, das z. B. im Beweis von Satz 2.4 direkt genutzt wird.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 2.2",
+          "prerequisite": "Definition 2.1",
+          "page": 34,
+          "evidence": "Schreibt {f < c} = ⋃ {f ≤ c − 1/n} mittels Definition 2.1 und σ-Algebra-Axiomen."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 2.3",
+      "type": "Lemma",
+      "name": "Stetige Funktionen sind messbar",
+      "chapter": 2,
+      "section": "2.1",
+      "page": 34,
+      "stage": "stage-functions",
+      "subgroup": "sub-levelsets",
+      "importance": "supporting",
+      "order": 3,
+      "inclusion_box": "fn-measurable",
+      "summary": "Jede stetige Funktion $f : Omega -> overline(RR)$ auf $Omega in cal(M)_d$ ist messbar",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f : Omega -> overline(RR)$ stetig"
+      ],
+      "statement": "Ist $Omega in cal(M)_d$, so ist jede stetige Funktion $f : Omega -> overline(RR)$ Lebesgue-messbar.",
+      "proof": "$[-oo, c]$ ist abgeschlossen in $overline(RR)$, also ist ${f <= c} = Omega inter C$ für eine abgeschlossene Menge $C subset RR^d$ und nach Korollar 1.35 sowie Lemma 1.29 in $cal(M)_d$.",
+      "proved": true,
+      "role_note": "Sichert, dass alle klassischen stetigen Funktionen in die Theorie passen.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 2.3",
+          "prerequisite": "Korollar 1.35",
+          "page": 34,
+          "evidence": "„...A = Ω ∩ C für eine abgeschlossene Menge C ⊂ ℝᵈ. Damit ist A Lebesgue-messbar.“ (S. 34)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 2.4",
+      "type": "Satz",
+      "name": "Stabilität messbarer Funktionen",
+      "chapter": 2,
+      "section": "2.1",
+      "page": 34,
+      "stage": "stage-functions",
+      "subgroup": "sub-levelsets",
+      "importance": "core",
+      "order": 4,
+      "inclusion_box": "fn-measurable",
+      "summary": "$f^plus.minus$, $f+g$, $|f|$, $f g$, $sup$, $inf$, $limsup$, $liminf$ bleiben messbar",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f, g, f_1, f_2, dots : Omega -> overline(RR)$ Lebesgue-messbar"
+      ],
+      "statement": "Sind $f, g, f_1, f_2, dots : Omega -> overline(RR)$ messbar, so sind auch messbar:\n(i) $f^+ = max{0, f}$, $f^- = max{0, -f}$\n(ii) $f + g$ (sofern punktweise definiert)\n(iii) $|f|$ und (iv) $f g$\n(v) $sup_(n in NN) f_n$, $inf_(n in NN) f_n$, $limsup_(n -> oo) f_n$, $liminf_(n -> oo) f_n$\n(vi) $phi(f, g)$ für stetiges $phi : RR^2 -> RR$ und reellwertige $f, g$",
+      "proof": "ad (i): ${f^+ <= c}$ ist $emptyset$ ($c < 0$) bzw. ${f <= c}$ ($c >= 0$). ad (ii): ${f + g < c} = union.big_(q in QQ) ({f < q} inter {g < c - q})$ ist abzählbare Vereinigung messbarer Mengen, also messbar nach Korollar 2.2. ad (v): ${sup f_n <= c} = inter.big_(n >= 1) {f_n <= c}$ etc. ad (iv), (vi): Übung.",
+      "proved": true,
+      "role_note": "Erlaubt punktweise Grenzübergänge und Zerlegung in $f^+ - f^-$ ohne Verlust der Messbarkeit.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 2.4",
+          "prerequisite": "Korollar 2.2",
+          "page": 35,
+          "evidence": "„Nach Korollar 2.2 ist f + g also messbar.“ (S. 35)"
+        }
+      ]
+    },
+    {
+      "id": "Korollar 2.5",
+      "type": "Korollar",
+      "name": "Monotone Grenzwerte",
+      "chapter": 2,
+      "section": "2.1",
+      "page": 36,
+      "stage": "stage-functions",
+      "subgroup": "sub-levelsets",
+      "importance": "supporting",
+      "order": 5,
+      "inclusion_box": "fn-measurable",
+      "summary": "Punktweiser Grenzwert monoton wachsender messbarer $f_n$ ist messbar",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f_n : Omega -> (-oo, +oo]$ messbar, punktweise monoton wachsend"
+      ],
+      "statement": "Ist $(f_n)_(n in NN)$ eine punktweise monoton wachsende Folge messbarer Funktionen $f_n : Omega -> (-oo, +oo]$, so definiert $f = lim_(n -> oo) f_n$ eine Lebesgue-messbare Funktion.",
+      "proof": "Wegen Monotonie existiert $f = sup_n f_n$ in $overline(RR)$, die Messbarkeit folgt unmittelbar aus Satz 2.4(v).",
+      "proved": true,
+      "role_note": "Direkt verwendet für die Konstruktion des Integrals nichtnegativer messbarer Funktionen (Kapitel 3.4).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 2.5",
+          "prerequisite": "Satz 2.4",
+          "page": 36,
+          "evidence": "„Die Messbarkeit ... folgt dann sofort wegen lim_{n→∞} fₙ = supₙ fₙ.“ (Satz 2.4(v), S. 36)"
+        }
+      ]
+    },
+    {
+      "id": "Bemerkung 2.8",
+      "type": "Bemerkung",
+      "name": "Standarddarstellung einfacher Funktionen",
+      "chapter": 2,
+      "section": "2.2",
+      "page": 36,
+      "stage": "stage-functions",
+      "subgroup": "sub-simple",
+      "importance": "supporting",
+      "order": 2,
+      "inclusion_box": "fn-simple",
+      "summary": "Eindeutige Standarddarstellung: $a_n$ paarweise versch., $A_n$ Partition",
+      "prerequisites": [
+        "einfache Funktion $f = sum_(n=1)^N a_n bb(1)_(A_n)$"
+      ],
+      "statement": "Fordert man, dass die Werte $a_n$ paarweise verschieden sind und die $A_n$ eine paarweise disjunkte Überdeckung von $Omega$ bilden, so ist die Darstellung eindeutig (Standarddarstellung).",
+      "proof": null,
+      "proved": false,
+      "role_note": "Macht Niveaumengen $A_n = {f = a_n}$ eindeutig ablesbar.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Korollar 2.9",
+      "type": "Korollar",
+      "name": "Messbarkeit einfacher Funktionen",
+      "chapter": 2,
+      "section": "2.2",
+      "page": 36,
+      "stage": "stage-functions",
+      "subgroup": "sub-simple",
+      "importance": "supporting",
+      "order": 3,
+      "inclusion_box": "fn-simple",
+      "summary": "$f = sum a_n bb(1)_(A_n)$ ist messbar, falls alle $A_n in cal(M)_d$",
+      "prerequisites": [
+        "einfache Funktion $f = sum_(n=1)^N a_n bb(1)_(A_n)$"
+      ],
+      "statement": "Eine einfache Funktion $f = sum_(n=1)^N a_n bb(1)_(A_n)$ ist Lebesgue-messbar, falls alle $A_n$ ($n=1,dots,N$) Lebesgue-messbar sind.",
+      "proof": "Für paarweise disjunkte $A_n in cal(M)_d$ ist ${f <= c}$ die Vereinigung jener $A_n$ mit $a_n <= c$, also in $cal(M)_d$. Ohne Disjunktheit auf die von den $A_n$ erzeugten Elementarstücke übergehen (Satz 2.4).",
+      "proved": true,
+      "role_note": "Verknüpft die Messbarkeit der Mengen $A_n$ direkt mit der Messbarkeit der Funktion $f$.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 2.9",
+          "prerequisite": "Definition 2.7",
+          "page": 36,
+          "evidence": "Prüft {f ≤ c} direkt für einfache Funktion (2.2) bzw. über Satz 2.4."
+        }
+      ]
+    },
+    {
+      "id": "Bemerkung 2.10",
+      "type": "Bemerkung",
+      "name": "Standarddarstellung und Messbarkeit",
+      "chapter": 2,
+      "section": "2.2",
+      "page": 37,
+      "stage": "stage-functions",
+      "subgroup": "sub-simple",
+      "importance": "supporting",
+      "order": 4,
+      "inclusion_box": "fn-simple",
+      "summary": "In Standarddarstellung: $f$ messbar $<==>$ alle $A_n$ messbar",
+      "prerequisites": [
+        "Standarddarstellung von $f$ (Bemerkung 2.8)"
+      ],
+      "statement": "In Standarddarstellung gilt $A_n = {f = a_n}$; damit ist $f$ genau dann Lebesgue-messbar, wenn alle $A_n$ Lebesgue-messbar sind.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Schließt die Rückrichtung für die Standarddarstellung.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Lemma 2.12",
+      "type": "Lemma",
+      "name": "Vektorraum der Treppenfunktionen",
+      "chapter": 2,
+      "section": "2.2",
+      "page": 37,
+      "stage": "stage-functions",
+      "subgroup": "sub-simple",
+      "importance": "supporting",
+      "order": 6,
+      "inclusion_box": "fn-step",
+      "summary": "$T(Omega)$ ist ein Vektorraum und abgeschlossen unter Produkten $f g$",
+      "prerequisites": [
+        "Treppenfunktionen $f, g in T(Omega)$",
+        "$a in RR$"
+      ],
+      "statement": "Für Treppenfunktionen $f, g : Omega -> RR$ und $a in RR$ ist auch $a f + g in T(Omega)$ ($T(Omega)$ ist ein Vektorraum). Ferner ist auch $f g in T(Omega)$.",
+      "proof": "Durch gemeinsame Verfeinerung der Zerlegungen $A_n inter B_m$ erhält man eine Darstellung mit messbaren Mengen; für Werte $!= 0$ gilt $ell_d(A_n inter B_m) < oo$.",
+      "proved": true,
+      "role_note": "Stellt die lineare Struktur für das Treppenintegral (Satz 3.3) bereit.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 2.13",
+      "type": "Satz",
+      "name": "Approximationssatz",
+      "chapter": 2,
+      "section": "2.2",
+      "page": 38,
+      "stage": "stage-functions",
+      "subgroup": "sub-approx",
+      "importance": "core",
+      "order": 1,
+      "summary": "Jede messbare Funktion ist punktweiser Limes von Treppenfunktionen",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f : Omega -> overline(RR)$ Lebesgue-messbar"
+      ],
+      "statement": "Zu jeder Lebesgue-messbaren Funktion $f : Omega -> overline(RR)$ existiert eine Folge $(f_n)_(n >= 1)$ in $T(Omega)$ mit $lim_(n -> oo) f_n(x) = f(x)$ für alle $x in Omega$.\n• Ist $f >= 0$, kann $(f_n)_n$ punktweise monoton wachsend gewählt werden ($0 <= f_n arrow.tr f$).\n• Ist $f$ beschränkt, konvergiert $(f_n)_n$ auf beschränkten Teilmengen von $Omega$ gleichmäßig.",
+      "proof": "Für $f >= 0$ definiert man dyadische Abschneidungen $f_n(x) = (2^n and floor(2^n f(x)) / 2^n) bb(1)_([-2^n, 2^n]^d)(x) in T(Omega)$; diese wachsen monoton und konvergieren punktweise (auf beschr. Mengen für beschr. $f$ gleichmäßig). Allgemeines $f = f^+ - f^-$ folgt durch getrennte Approximation.",
+      "proved": true,
+      "role_note": "Zentrales Scharnier von Kapitel 2 zu Kapitel 3: Legitimiert das Integral über Approximation durch Treppen- bzw. einfache Funktionen.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 2.13",
+          "prerequisite": "Definition 2.11",
+          "page": 38,
+          "evidence": "Konstruiert explizit Treppenfunktionen g_k ∈ T(Ω) mit g_k → f punktweise."
+        }
+      ]
+    },
+    {
+      "id": "Satz 2.14",
+      "type": "Satz",
+      "name": "Egoroff",
+      "chapter": 2,
+      "section": "2.2",
+      "page": 39,
+      "stage": "stage-functions",
+      "subgroup": "sub-approx",
+      "importance": "core",
+      "order": 2,
+      "summary": "Auf $ell_d(Omega) < oo$: f.ü. Konvergenz wird fast gleichmäßig",
+      "prerequisites": [
+        "$Omega in cal(M)_d$ mit $ell_d(Omega) < +oo$",
+        "$f_n : Omega -> overline(RR)$ messbar",
+        "$f(x) = lim_(n -> oo) f_n(x) in RR$ f.ü."
+      ],
+      "statement": "Gilt $f_n -> f$ punktweise fast überall auf $Omega$ mit $ell_d(Omega) < +oo$ und $f$ reellwertig f.ü., so existiert zu jedem $epsilon > 0$ eine messbare Menge $A subset Omega$ mit:\n$ell_d(Omega without A) < epsilon$ und $f_n -> f$ gleichmäßig auf $A$.",
+      "proof": "Beweis als Übung im Skript (Konstruktion über $E_(k,m) = union.big_(n >= m) {|f_n - f| >= 1/k}$ und Stetigkeit von außen des endlichen Maßes). Beispiel 8 zeigt, dass $ell_d(Omega) < +oo$ unverzichtbar ist.",
+      "proved": true,
+      "role_note": "Regularitätsresultat: Fast-überall-Konvergenz ist auf endlichem Maßraum bis auf $epsilon$-Restmengen gleichmäßig.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 2.14",
+          "prerequisite": "Satz 1.42",
+          "page": 39,
+          "evidence": "Stetigkeit von außen für endliches Maß (Satz 1.42(ii)) auf E_{k,m} = ⋃_{n≥m} {|fₙ − f| ≥ 1/k}."
+        }
+      ]
+    },
+    {
+      "id": "Satz 2.15",
+      "type": "Satz",
+      "name": "Lusin",
+      "chapter": 2,
+      "section": "2.2",
+      "page": 40,
+      "stage": "stage-functions",
+      "subgroup": "sub-approx",
+      "importance": "core",
+      "order": 3,
+      "summary": "Messbare f.ü. endliche Funktionen sind fast überall stetig eingeschränkt",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f : Omega -> overline(RR)$ messbar mit $|f(x)| < +oo$ f.ü.",
+        "$epsilon > 0$"
+      ],
+      "statement": "Zu jeder messbaren Funktion $f : Omega -> overline(RR)$ mit $|f| < +oo$ f.ü. und jedem $epsilon > 0$ existiert eine abgeschlossene Menge $C subset Omega$ mit:\n$ell_d(Omega without C) < epsilon$ und $f|_C$ ist stetig.",
+      "proof": "Beweisidee: Für Indikatorfunktionen $bb(1)_A$ nutzt man Regularität (Satz 1.46: kompaktes $B subset A subset U$ offen) und Tietze/Abstandsfunktion zur stetigen Erweiterung. Für allgemeines $f$ approximiert man mit Treppenfunktionen $f_n -> f$ aus Satz 2.13, wendet das Indikator-Resultat mit $2^(-n) epsilon$ an und schneidet abgeschlossene Mengen so, dass gleichmäßige Konvergenz (Egoroff bzw. Tietze-Idee) Stetigkeit auf $C$ vererbt.",
+      "proved": true,
+      "role_note": "Regularitätsresultat: Zeigt die innere Verwandtschaft messbarer und stetiger Funktionen (aufbauend auf Satz 1.46 und Satz 2.13).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 2.15",
+          "prerequisite": "Satz 1.46",
+          "page": 40,
+          "evidence": "Wählt zu messbarem A offenes U ⊃ A und kompaktes B ⊂ A (Regularität Satz 1.46 / Korollar 1.47)."
+        },
+        {
+          "dependent": "Satz 2.15",
+          "prerequisite": "Satz 2.13",
+          "page": 40,
+          "evidence": "„...approximierenden fₙ aus dem Beweis von Satz 2.13 für hinreichend große n...“ (S. 40)"
+        }
+      ]
+    },
+    {
+      "id": "Bemerkung 3.2",
+      "type": "Bemerkung",
+      "name": "Darstellungsunabhängigkeit und Verallgemeinerung",
+      "chapter": 3,
+      "section": "3.2",
+      "page": 45,
+      "stage": "stage-integral",
+      "subgroup": "sub-step",
+      "importance": "supporting",
+      "order": 2,
+      "summary": "Unabhängig von Darstellung, reellwertig, auf beliebige Maßräume übertragbar",
+      "prerequisites": [
+        "Definition 3.1",
+        "Konvention $0 dot (+oo) = 0$"
+      ],
+      "statement": "1) Das Integral hängt nicht von der konkreten Darstellung von $f$ ab.\n2) Es ist stets eine reelle Zahl ($ell_d(A_n) = +oo$ nur bei $a_n = 0$).\n3) Die Definition überträgt sich unverändert auf vektorwertige Treppenfunktionen und beliebige Maßräume.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Sichert Wohldefiniertheit der ersten Treppenstufe.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 3.3",
+      "type": "Satz",
+      "name": "Eigenschaften des Treppenintegrals",
+      "chapter": 3,
+      "section": "3.2",
+      "page": 45,
+      "stage": "stage-integral",
+      "subgroup": "sub-step",
+      "importance": "core",
+      "order": 3,
+      "summary": "Linearität, Monotonie und Normierung $integral_Omega 1 dif ell_d = ell_d(Omega)$",
+      "prerequisites": [
+        "$f, g in T(Omega)$",
+        "$Omega in cal(M)_d$",
+        "$a in RR$"
+      ],
+      "statement": "Für Treppenfunktionen $f, g in T(Omega)$ und $a in RR$ gelten:\n(i) Linearität: $integral_Omega (a f + g) dif ell_d = a integral_Omega f dif ell_d + integral_Omega g dif ell_d$\n(ii) Monotonie: $f(x) <= g(x) forall x in Omega ==> integral_Omega f dif ell_d <= integral_Omega g dif ell_d$\n(iii) Normierung: $integral_Omega 1 dif ell_d = ell_d(Omega)$ (für $ell_d(Omega) < oo$)",
+      "proof": "(i) Übung über gemeinsame Verfeinerung (wie Lemma 2.12). (ii) folgt aus (i), angewandt auf $g - f >= 0$ in Standarddarstellung. (iii) direkt für $f = bb(1)_Omega$.",
+      "proved": true,
+      "role_note": "Vererbt die Grundeigenschaften eines Integrals an alle höheren Stufen der Konstruktion.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.3",
+          "prerequisite": "Definition 3.1",
+          "page": 45,
+          "evidence": "Linearität, Monotonie und Normierung direkt aus der Definition 3.1 des Treppenintegrals."
+        }
+      ]
+    },
+    {
+      "id": "Bemerkung 3.5",
+      "type": "Bemerkung",
+      "name": "Darstellung und Eigenschaften bei nichtneg. einfachen Fktn.",
+      "chapter": 3,
+      "section": "3.3",
+      "page": 46,
+      "stage": "stage-integral",
+      "subgroup": "sub-simple-nonneg",
+      "importance": "supporting",
+      "order": 2,
+      "summary": "Darstellungsunabhängig, pos. linear ($a >= 0$), monoton, normiert",
+      "prerequisites": [
+        "Definition 3.4"
+      ],
+      "statement": "Auch für nichtnegative einfache Funktionen gilt $integral_Omega f dif ell_d = sum_(n=1)^N a_n ell_d(A_n)$ unabhängig von der Darstellung; positive Linearität ($a >= 0$), Monotonie und Normierung gelten analog.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Erweitert Satz 3.3 auf nichtnegative einfache Funktionen.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 3.6",
+      "type": "Satz",
+      "name": "Monotone Konvergenz für einfache Funktionen",
+      "chapter": 3,
+      "section": "3.3",
+      "page": 46,
+      "stage": "stage-integral",
+      "subgroup": "sub-simple-nonneg",
+      "importance": "core",
+      "order": 3,
+      "summary": "$0 <= f_n arrow.tr f$ (alle einfach messbar) $==> integral_Omega f_n -> integral_Omega f$",
+      "prerequisites": [
+        "$f_n : Omega -> [0, +oo]$ messbar, einfach mit $0 <= f_n arrow.tr f$",
+        "$f$ einfach messbar"
+      ],
+      "statement": "Sind $f_1, f_2, dots : Omega -> [0, +oo]$ messbare einfache Funktionen mit $0 <= f_n <= f_(n+1)$ und ist $f = lim_(n -> oo) f_n$ wieder einfach, so gilt:\n$integral_Omega f dif ell_d = lim_(n -> oo) integral_Omega f_n dif ell_d$.",
+      "proof": "Monotonie gibt $I := lim integral f_n <= integral f$. Für die Umkehrung betrachtet man zu $lambda in (0,1)$ die Mengen $B_n = {f_n >= lambda f}$: diese wachsen gegen $Omega$ an; Stetigkeit von innen (Satz 1.42) auf jedem Niveau ${f = y_k}$ liefert $I >= lambda integral f$, dann $lambda arrow.tr 1$.",
+      "proved": true,
+      "role_note": "Vorläufer von Satz 3.12 und direktes Werkzeug für den Beweis von Satz 3.9 und Satz 3.12!",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.6",
+          "prerequisite": "Definition 3.4",
+          "page": 46,
+          "evidence": "Nutzt Summe über Niveaumengen (Definition 3.4) und Stetigkeit von innen (Satz 1.42)."
+        },
+        {
+          "dependent": "Satz 3.6",
+          "prerequisite": "Satz 1.42",
+          "page": 47,
+          "evidence": "Wendet Maßstetigkeit von innen auf die wachsenden Mengen Bₙ ∩ {f = yₖ} an."
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.7",
+      "type": "Satz",
+      "name": "Induziertes Maß für einfache Funktionen",
+      "chapter": 3,
+      "section": "3.3",
+      "page": 48,
+      "stage": "stage-integral",
+      "subgroup": "sub-simple-nonneg",
+      "importance": "supporting",
+      "order": 4,
+      "summary": "$F(Omega) := integral_Omega f dif ell_d$ ist $sigma$-additiv auf $cal(M)_d$",
+      "prerequisites": [
+        "$f : RR^d -> [0, +oo]$ messbar und einfach"
+      ],
+      "statement": "Für eine messbare einfache Funktion $f : RR^d -> [0, +oo]$ ist die Mengenfunktion $F : cal(M)_d -> [0, +oo]$, $F(Omega) = integral_Omega f dif ell_d$, $sigma$-additiv.",
+      "proof": "Zerlege $f bb(1)_(A_n)$ auf disjunkten $A_n in cal(M)_d$ in $y_k bb(1)_({f = y_k} inter A_n)$ und nutze die $sigma$-Additivität von $ell_d$ (Satz 1.34).",
+      "proved": true,
+      "role_note": "Bereitet Satz 3.14 (Dichte-Maße) vor.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.7",
+          "prerequisite": "Satz 1.34",
+          "page": 48,
+          "evidence": "Nutzt σ-Additivität von ℓ_d (Satz 1.34) auf {f = yₖ} ∩ Aₙ."
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.9",
+      "type": "Satz",
+      "name": "Approximationsdarstellung des Integrals",
+      "chapter": 3,
+      "section": "3.4",
+      "page": 49,
+      "stage": "stage-integral",
+      "subgroup": "sub-nonneg",
+      "importance": "supporting",
+      "order": 2,
+      "summary": "$0 <= f_n arrow.tr f$ ($f_n$ einfach messbar) $==> integral_Omega f = lim integral_Omega f_n$",
+      "prerequisites": [
+        "$f : Omega -> [0, +oo]$ messbar",
+        "$(f_n)$ nichtnegative einfache messbare Fktn. mit $f_n arrow.tr f$"
+      ],
+      "statement": "Sind $f : Omega -> [0, +oo]$ Lebesgue-messbar und $(f_n)_(n >= 1)$ eine Folge nichtnegativer messbarer einfacher Funktionen mit $f_n arrow.tr f$, so gilt:\n$integral_Omega f dif ell_d = lim_(n -> oo) integral_Omega f_n dif ell_d$.",
+      "proof": "$>=$ gilt per Supremum-Definition (Definition 3.8). Für beliebiges einfaches messbares $g <= f$ gilt $g_n := f_n and g arrow.tr g$; Satz 3.6 und Monotonie liefern $integral g = lim integral g_n <= lim integral f_n$.",
+      "proved": true,
+      "role_note": "Verbindet Definition 3.8 mit Satz 2.13 und ermöglicht den Beweis der Linearität in Satz 3.11.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.9",
+          "prerequisite": "Definition 3.8",
+          "page": 49,
+          "evidence": "„Da jedes der fₙ eine der Funktionen ist, die zum Supremum beitragen, ist ‚≥‘ klar.“ (S. 49)"
+        },
+        {
+          "dependent": "Satz 3.9",
+          "prerequisite": "Satz 3.6",
+          "page": 49,
+          "evidence": "„Der Satz 3.6 über die monotone Konvergenz für einfache Funktionen ... liefert dann ∫g = lim ∫gₙ ≤ lim ∫fₙ.“ (S. 49)"
+        }
+      ]
+    },
+    {
+      "id": "Bemerkung 3.10",
+      "type": "Bemerkung",
+      "name": "Youngsche Untersummen und alternative Definition",
+      "chapter": 3,
+      "section": "3.4",
+      "page": 49,
+      "stage": "stage-integral",
+      "subgroup": "sub-nonneg",
+      "importance": "supporting",
+      "order": 3,
+      "summary": "Satz 2.13 sichert existierende $f_n arrow.tr f$ (auch als Def. nutzbar)",
+      "prerequisites": [
+        "Definition 3.8",
+        "Satz 3.9",
+        "Approximationssatz 2.13"
+      ],
+      "statement": "Satz 2.13 garantiert die Existenz einer monoton approximierenden Folge $f_n arrow.tr f$; Satz 3.9 erlaubt daher auch, $lim integral f_n$ als Integraldefinition zu verwenden.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Erklärt die Äquivalenz von Supremum- und Grenzwert-Zugang.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 3.11",
+      "type": "Satz",
+      "name": "Positive Linearität und Monotonie",
+      "chapter": 3,
+      "section": "3.4",
+      "page": 49,
+      "stage": "stage-integral",
+      "subgroup": "sub-nonneg",
+      "importance": "core",
+      "order": 4,
+      "summary": "$integral (a f + g) = a integral f + integral g$ ($a >= 0$) und Monotonie",
+      "prerequisites": [
+        "$f, g : Omega -> [0, +oo]$ messbar",
+        "$a in [0, +oo]$"
+      ],
+      "statement": "Für messbare $f, g : Omega -> [0, +oo]$ und $a in [0, +oo]$ gelten:\n(i) Positive Linearität: $integral_Omega (a f + g) dif ell_d = a integral_Omega f dif ell_d + integral_Omega g dif ell_d$\n(ii) Monotonie: $f <= g ==> integral_Omega f dif ell_d <= integral_Omega g dif ell_d$",
+      "proof": "ad (i): Approximiere $f$ und $g$ monoton von unten durch einfache Funktionen $f_n arrow.tr f$, $g_n arrow.tr g$; dann gilt $a f_n + g_n arrow.tr a f + g$, und Satz 3.9 überträgt die positive Linearität einfacher Funktionen (Bemerkung 3.5) auf den Limes. ad (ii) direkt aus Definition 3.8.",
+      "proved": true,
+      "role_note": "Sichert Linearität und Monotonie auf der vollen Klasse nichtnegativer messbarer Funktionen.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.11",
+          "prerequisite": "Satz 3.9",
+          "page": 50,
+          "evidence": "„Die hₙ bilden also eine im Sinne von Satz 3.9 h von unten approximierende Folge...“ (S. 50)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.12",
+      "type": "Satz",
+      "name": "Monotone Konvergenz (Beppo Levi)",
+      "chapter": 3,
+      "section": "3.4",
+      "page": 50,
+      "stage": "stage-integral",
+      "subgroup": "sub-nonneg",
+      "importance": "core",
+      "order": 5,
+      "summary": "$0 <= f_n arrow.tr f$ messbar $==> integral_Omega f dif ell_d = lim integral_Omega f_n dif ell_d$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f_n : Omega -> [0, +oo]$ messbar mit $f_n <= f_(n+1)$",
+        "$f = lim_(n -> oo) f_n$"
+      ],
+      "statement": "Sind $f_1, f_2, dots : Omega -> [0, +oo]$ Lebesgue-messbar mit $f_n(x) <= f_(n+1)(x)$ und $f(x) := lim_(n -> oo) f_n(x)$, so gilt:\n$integral_Omega f dif ell_d = lim_(n -> oo) integral_Omega f_n dif ell_d$.",
+      "proof": "Monotonie liefert $lim integral f_n <= integral f$. Für die Umkehrung reduziert man zunächst über Fall 1 (einfache $f_n$, mittels Satz 3.6 auf $f_n and g arrow.tr g$) und approximiert dann allgemeines $f_n$ durch ein Diagonalschema einfacher Funktionen $g_(n,k) arrow.tr f_n$ (Satz 2.13) sowie $h_l := max_(n <= l) g_(n,l) <= f_l$ mit $h_l arrow.tr f$.",
+      "proved": true,
+      "role_note": "Zentraler Struktursatz der gesamten Integrationstheorie: Legitimiert Grenzwerttausch bei monotonen Folgen und speist Fatou, Fubini/Tonelli und Transformationsformel.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.12",
+          "prerequisite": "Satz 3.6",
+          "page": 50,
+          "evidence": "„...auf die Satz 3.6 anwendbar ist“ (Fall 1 für einfache Funktionen, S. 50)."
+        },
+        {
+          "dependent": "Satz 3.12",
+          "prerequisite": "Satz 2.13",
+          "page": 51,
+          "evidence": "Diagonalapproximation der fₙ durch einfache, nichtnegative Funktionen (Satz 2.13 / Bem. 3.10)."
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.13",
+      "type": "Korollar",
+      "name": "Vertauschung von Integral und Reihe",
+      "chapter": 3,
+      "section": "3.4",
+      "page": 51,
+      "stage": "stage-integral",
+      "subgroup": "sub-nonneg",
+      "importance": "supporting",
+      "order": 6,
+      "summary": "$integral_Omega (sum_(k=1)^oo g_k) dif ell_d = sum_(k=1)^oo integral_Omega g_k dif ell_d$ ($g_k >= 0$)",
+      "prerequisites": [
+        "$g_1, g_2, dots : Omega -> [0, +oo]$ Lebesgue-messbar"
+      ],
+      "statement": "Für nichtnegative messbare Funktionen $g_k : Omega -> [0, +oo]$ gilt $integral_Omega (sum_(k=1)^oo g_k) dif ell_d = sum_(k=1)^oo integral_Omega g_k dif ell_d$.",
+      "proof": "Übung: Anwendung von Satz 3.12 (Monotone Konvergenz) auf die Partialsummen $f_n = sum_(k=1)^n g_k$ mit Satz 3.11.",
+      "proved": true,
+      "role_note": "Unmittelbare Reihen-Anwendung von Satz 3.12.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 3.13",
+          "prerequisite": "Satz 3.12",
+          "page": 51,
+          "evidence": "Anwendung der Monotonen Konvergenz (Satz 3.12) auf Partialsummen."
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.14",
+      "type": "Satz",
+      "name": "Integral als $sigma$-additives Maß",
+      "chapter": 3,
+      "section": "3.4",
+      "page": 52,
+      "stage": "stage-integral",
+      "subgroup": "sub-nonneg",
+      "importance": "supporting",
+      "order": 7,
+      "summary": "$F(Omega) := integral_Omega f dif ell_d$ ist $sigma$-additiv für messbares $f >= 0$",
+      "prerequisites": [
+        "$f : RR^d -> [0, +oo]$ messbar"
+      ],
+      "statement": "Für messbares $f : RR^d -> [0, +oo]$ ist $F : cal(M)_d -> [0, +oo]$, $F(Omega) = integral_Omega f dif ell_d$, $sigma$-additiv.",
+      "proof": "Übung (vgl. Satz 3.7, mit Korollar 3.13 für $f bb(1)_(union.dot A_n) = sum f bb(1)_(A_n)$).",
+      "proved": true,
+      "role_note": "Erweitert Satz 3.7 auf beliebige nichtnegative Dichten $f$.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.14",
+          "prerequisite": "Satz 3.7",
+          "page": 52,
+          "evidence": "„Beweis. Übung (vgl. Satz 3.7).“ (S. 52, mittels Korollar 3.13)"
+        },
+        {
+          "dependent": "Satz 3.14",
+          "prerequisite": "Korollar 3.13",
+          "page": 52,
+          "evidence": "Vertauschung von Integral und Reihe f·1_{⋃ Aₙ} = ∑ f·1_{Aₙ} über Korollar 3.13."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 3.15",
+      "type": "Lemma",
+      "name": "Verschwindendes Integral",
+      "chapter": 3,
+      "section": "3.4",
+      "page": 52,
+      "stage": "stage-integral",
+      "subgroup": "sub-nonneg",
+      "importance": "supporting",
+      "order": 8,
+      "summary": "$integral_Omega f dif ell_d = 0$ ($f >= 0$) $==> f = 0$ fast überall",
+      "prerequisites": [
+        "$f : Omega -> [0, +oo]$ messbar",
+        "$integral_Omega f dif ell_d = 0$"
+      ],
+      "statement": "Gilt $integral_Omega f dif ell_d = 0$ für messbares $f : Omega -> [0, +oo]$, so ist $f = 0$ fast überall in $Omega$.",
+      "proof": "Für jedes $k in NN$ ist ${f >= 1/k}$ eine Nullmenge (sonst hätte $1/k bb(1)_({f >= 1/k}) <= f$ positives Integral); damit ist auch ${f > 0} = union.big_(k >= 1) {f >= 1/k}$ eine Nullmenge.",
+      "proved": true,
+      "role_note": "Fundament für die Definitheit der $L^1$-Norm (Korollar 3.25) und die fast-überall-Äquivalenz.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 3.15",
+          "prerequisite": "Definition 3.8",
+          "page": 52,
+          "evidence": "Schließt aus ∫ f dℓ_d = 0 über Untersumme g = (1/k)1_{{f≥1/k}}, dass ℓ_d({f ≥ 1/k}) = 0."
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.17",
+      "type": "Satz",
+      "name": "Linearität und Monotonie für integrierbare Funktionen",
+      "chapter": 3,
+      "section": "3.5",
+      "page": 52,
+      "stage": "stage-integral",
+      "subgroup": "sub-signed",
+      "importance": "supporting",
+      "order": 2,
+      "summary": "Integrabilität via $f^plus.minus$, homogene Skalierung, Additivität, Monotonie",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f, g : Omega -> overline(RR)$ messbar (bzw. reell und integrierbar)",
+        "$a in RR$"
+      ],
+      "statement": "Für messbare $f, g : Omega -> overline(RR)$ gelten:\n(i) $f$ ist genau dann Lebesgue-integrierbar, wenn $integral_Omega f^+ dif ell_d < oo$ und $integral_Omega f^- dif ell_d < oo$\n(ii) Ist $f$ quasiintegrierbar und $a in RR$, so ist $a f$ quasiintegrierbar mit $integral_Omega a f dif ell_d = a integral_Omega f dif ell_d$\n(iii) Sind $f, g$ reellwertig und integrierbar, gilt $integral_Omega (f + g) = integral_Omega f + integral_Omega g$\n(iv) Sind $f, g$ reellwertig, integrierbar mit $f <= g$, so gilt $integral_Omega f <= integral_Omega g$",
+      "proof": "Folgt durch Zerlegung in Positiv- und Negativteil aus Satz 3.11 (positive Linearität & Monotonie für nichtnegative Funktionen).",
+      "proved": true,
+      "role_note": "Überträgt Linearität und Monotonie auf die vierte Treppenstufe.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.17",
+          "prerequisite": "Definition 3.16",
+          "page": 53,
+          "evidence": "Direkt über Zerlegung f = f⁺ − f⁻ (Definition 3.16)."
+        },
+        {
+          "dependent": "Satz 3.17",
+          "prerequisite": "Satz 3.11",
+          "page": 53,
+          "evidence": "„...dank der positiven Linearität des Integrals für nicht negative [Funktionen].“ (S. 53)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.19",
+      "type": "Satz",
+      "name": "Betragskriterium und Dreiecksungleichung",
+      "chapter": 3,
+      "section": "3.5",
+      "page": 54,
+      "stage": "stage-integral",
+      "subgroup": "sub-signed",
+      "importance": "core",
+      "order": 4,
+      "summary": "$f$ integrierbar $<==> |f|$ integrierbar; $|integral_Omega f| <= integral_Omega |f|$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f : Omega -> overline(RR)$ Lebesgue-messbar(!)"
+      ],
+      "statement": "Eine Lebesgue-messbare Funktion $f : Omega -> overline(RR)$ ist genau dann Lebesgue-integrierbar, wenn $|f|$ Lebesgue-integrierbar ist.\nIn diesem Fall (sowie für quasiintegrierbares $f$) gilt die Dreiecksungleichung:\n$|integral_Omega f dif ell_d| <= integral_Omega |f| dif ell_d$.",
+      "proof": "Übung: Mit $|f| = f^+ + f^-$ folgt $integral |f| = integral f^+ + integral f^-$; dies ist genau dann endlich, wenn beide Summanden endlich sind (Satz 3.17(i)). Außerdem $|integral f^+ - integral f^-| <= integral f^+ + integral f^-$.",
+      "proved": true,
+      "role_note": "Eines der wichtigsten Kriterien der Analysis: Integrierbarkeit testet man durch Abschätzen von $|f|$ (Basis für Majorisierte Konvergenz!).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.19",
+          "prerequisite": "Satz 3.17",
+          "page": 54,
+          "evidence": "Schließt aus |f| = f⁺ + f⁻ mittels Satz 3.17(i) auf Endlichkeit beider Teile."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 3.20",
+      "type": "Lemma",
+      "name": "Halbnorm $|dot|_1$ auf $cal(L)^1(Omega)$",
+      "chapter": 3,
+      "section": "3.5",
+      "page": 54,
+      "stage": "stage-integral",
+      "subgroup": "sub-signed",
+      "importance": "supporting",
+      "order": 5,
+      "summary": "$|f|_1 := integral_Omega |f| dif ell_d$ ist Halbnorm auf $cal(L)^1(Omega)$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f, g in cal(L)^1(Omega)$",
+        "$a in RR$"
+      ],
+      "statement": "$|dot|_1 : cal(L)^1(Omega) -> [0, +oo)$, $|f|_1 := integral_Omega |f| dif ell_d$, ist eine Halbnorm:\n(i) $|0|_(1) = 0$\n(ii) $|a f|_1 = |a| |f|_1$\n(iii) $|f + g|_1 <= |f|_1 + |g|_1$",
+      "proof": "Folgt aus Linearität und Monotonie des Integrals sowie punktweiser Dreiecksungleichung $|f(x)+g(x)| <= |f(x)| + |g(x)|$.",
+      "proved": true,
+      "role_note": "Noch keine echte Norm auf $cal(L)^1(Omega)$, da $|f|_1 = 0$ nur $f = 0$ fast überall impliziert (Lemma 3.15) — motiviert Äquivalenzklassen in 3.6.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 3.20",
+          "prerequisite": "Satz 3.17",
+          "page": 55,
+          "evidence": "Homogenität und Dreiecksungleichung aus Linearität (Satz 3.17) und Monotonie."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 3.21",
+      "type": "Lemma",
+      "name": "Endlichkeits- und Nullmengen-Eigenschaften",
+      "chapter": 3,
+      "section": "3.5",
+      "page": 55,
+      "stage": "stage-integral",
+      "subgroup": "sub-signed",
+      "importance": "supporting",
+      "order": 6,
+      "summary": "$f$ integrierbar $==> ell_d({|f| >= alpha}) < oo$, $ell_d({|f|=oo})=0$, Nullmengen-Integral $=0$",
+      "prerequisites": [
+        "$f : Omega -> overline(RR)$ Lebesgue-integrierbar über $Omega in cal(M)_d$"
+      ],
+      "statement": "Ist $f : Omega -> overline(RR)$ Lebesgue-integrierbar, so gilt:\n(i) $ell_d({|f| >= alpha}) < oo$ für jedes $alpha > 0$ (Tschebyscheff/Markov)\n(ii) $ell_d({|f| = +oo}) = 0$\n(iii) $ell_d(Omega) = 0 ==> integral_Omega f dif ell_d = 0$",
+      "proof": "ad (i): Mit Satz 3.19 gilt $alpha ell_d({|f| >= alpha}) = integral_Omega alpha bb(1)_({|f| >= alpha}) dif ell_d <= integral_Omega |f| dif ell_d < +oo$. (ii), (iii): Übung (via ${|f| = oo} = inter.big_(n >= 1) {|f| >= n}$ bzw. Definition 3.8).",
+      "proved": true,
+      "role_note": "Zeigt, dass integrierbare Funktionen automatisch fast überall endlich sind — Rechtfertigung für Repräsentantenwechsel in Stufe D.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 3.21",
+          "prerequisite": "Satz 3.19",
+          "page": 55,
+          "evidence": "„Wir nutzen Satz 3.19 und die Definition des Integrals ∫_Ω |f| dℓ_d.“ (S. 55)"
+        }
+      ]
+    },
+    {
+      "id": "Lemma 3.22",
+      "type": "Lemma",
+      "name": "Invarianz unter fast-überall-Gleichheit",
+      "chapter": 3,
+      "section": "3.6",
+      "page": 56,
+      "stage": "stage-convergence",
+      "subgroup": "sub-l1",
+      "importance": "supporting",
+      "order": 1,
+      "summary": "$g tilde f$ ($g = f$ f.ü.) $==> g$ integrierbar und $integral g = integral f$",
+      "prerequisites": [
+        "$f : Omega -> overline(RR)$ integrierbar",
+        "$g tilde f$ ($g = f$ fast überall)"
+      ],
+      "statement": "Ist $f : Omega -> overline(RR)$ integrierbar und $g tilde f$ ($f = g$ fast überall), so ist auch $g$ integrierbar und es gelten $|f - g|_1 = 0$ sowie $integral_Omega f dif ell_d = integral_Omega g dif ell_d$.",
+      "proof": "Auf $A^plus.minus = {f^plus.minus != g^plus.minus}$ (Nullmengen) verschwindet jedes Teilintegral; Modifikation einfacher Untersummen $h$ zu $h bb(1)_(Omega without A^+)$ ändert deren Integral nicht, sodass $integral g^plus.minus = integral f^plus.minus$ und mit Lemma 3.15 $|f - g|_1 = 0$ folgt.",
+      "proved": true,
+      "role_note": "Macht das Integral auf Äquivalenzklassen $[f]$ modulo fast-überall-Gleichheit wohldefiniert.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 3.22",
+          "prerequisite": "Lemma 3.15",
+          "page": 56,
+          "evidence": "„...aus der Anwendung von Lemma 3.15“ (auf |f − g| und Nullmengen A±, S. 57)."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 3.23",
+      "type": "Lemma",
+      "name": "Verträglichkeit von Äquivalenzklassen",
+      "chapter": 3,
+      "section": "3.6",
+      "page": 57,
+      "stage": "stage-convergence",
+      "subgroup": "sub-l1",
+      "importance": "supporting",
+      "order": 2,
+      "summary": "$a tilde(f) tilde a f$ und Summe endlicher Repräsentanten wohldefiniert",
+      "prerequisites": [
+        "$f, g$ integrierbar",
+        "$tilde(f) tilde f$, $tilde(g) tilde g$",
+        "$a in RR$"
+      ],
+      "statement": "Sind $f, g : Omega -> overline(RR)$ integrierbar mit $tilde(f) tilde f$, $tilde(g) tilde g$ und $a in RR$, so gelten:\n$a tilde(f) tilde a f$ und $f bb(1)_({|f| < +oo}) + g bb(1)_({|g| < +oo}) tilde tilde(f) bb(1)_({|tilde(f)| < +oo}) + tilde(g) bb(1)_({|tilde(g)| < +oo})$.",
+      "proof": "Übung (über Nullmengen ${|f| = oo}$, ${tilde(f) != f}$ etc. nach Lemma 3.21(ii)).",
+      "proved": true,
+      "role_note": "Rechtfertigt die Vektorraumoperationen auf Äquivalenzklassen in Definition 3.24.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 3.23",
+          "prerequisite": "Lemma 3.21",
+          "page": 57,
+          "evidence": "Nutzt ℓ_d({|f| = ∞}) = 0 (Lemma 3.21(ii)) für reellwertige Repräsentanten."
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.25",
+      "type": "Korollar",
+      "name": "$L^1$-Norm",
+      "chapter": 3,
+      "section": "3.6",
+      "page": 57,
+      "stage": "stage-convergence",
+      "subgroup": "sub-l1",
+      "importance": "core",
+      "order": 4,
+      "summary": "$norm([f])_1 := integral_Omega |f| dif ell_d$ ist Norm auf $L^1(Omega)$",
+      "prerequisites": [
+        "Vektorraum $L^1(Omega)$ (Definition 3.24)"
+      ],
+      "statement": "Auf dem Vektorraum $L^1(Omega)$ definiert $norm(dot)_1 : L^1(Omega) -> [0, +oo)$, $norm([f])_1 := integral_Omega |f| dif ell_d$, eine Norm.",
+      "proof": "Definitheit ($norm([f])_1 = 0 <==> |f| = 0$ f.ü. $<==> [f] = 0_(L^1)$) folgt direkt aus Lemma 3.15; Repräsentantenunabhängigkeit aus Lemma 3.22; übrige Normaxiome vererben sich von Lemma 3.20.",
+      "proved": true,
+      "role_note": "Macht $L^1(Omega)$ zu einem normierten Raum (Basis der Funktionalanalysis).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 3.25",
+          "prerequisite": "Lemma 3.15",
+          "page": 57,
+          "evidence": "„Die Definitheit ... ist gerade die aus Lemma 3.15 gefolgerte Aussage ||[f]||₁ = 0 ⇔ f ∼ 0.“ (S. 57)"
+        },
+        {
+          "dependent": "Korollar 3.25",
+          "prerequisite": "Lemma 3.20",
+          "page": 57,
+          "evidence": "„Nichtnegativität, Endlichkeit, Homogenität und Dreiecksungleichung erbt ||·||₁ direkt von |·|₁.“ (S. 57)"
+        },
+        {
+          "dependent": "Korollar 3.25",
+          "prerequisite": "Lemma 3.22",
+          "page": 57,
+          "evidence": "Repräsentantenunabhängigkeit aus Lemma 3.22."
+        }
+      ]
+    },
+    {
+      "id": "Bemerkung 3.27",
+      "type": "Bemerkung",
+      "name": "$L^p$-Normen",
+      "chapter": 3,
+      "section": "3.6",
+      "page": 58,
+      "stage": "stage-convergence",
+      "subgroup": "sub-l1",
+      "importance": "supporting",
+      "order": 6,
+      "summary": "$L^p(Omega)$ sind normierte Räume mit $norm([f])_p$ ($1 <= p <= oo$)",
+      "prerequisites": [
+        "Definition 3.26"
+      ],
+      "statement": "Analog zu $p = 1$ sind $cal(L)^p(Omega)$ und $L^p(Omega)$ Vektorräume, auf denen\n$norm([f])_p := (integral_Omega |f|^p dif ell_d)^(1/p)$ ($1 <= p < oo$) bzw. $norm([f])_oo := op(\"ess sup\", limits: #true)_(x in Omega) |f(x)|$\neine Halbnorm auf $cal(L)^p(Omega)$ bzw. eine Norm auf $L^p(Omega)$ definiert.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Vervollständigt die Normstruktur für alle $p in [1, +oo]$.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 3.28",
+      "type": "Satz",
+      "name": "Lemma von Fatou",
+      "chapter": 3,
+      "section": "3.7",
+      "page": 59,
+      "stage": "stage-convergence",
+      "subgroup": "sub-convergence-thms",
+      "importance": "core",
+      "order": 1,
+      "summary": "$f_n >= 0$ messbar, $f_n -> f$ pw. $==> integral_Omega f <= liminf_(n -> oo) integral_Omega f_n$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f_n : Omega -> [0, +oo]$ messbar",
+        "$f(x) := lim_(n -> oo) f_n(x)$ existiert punktweise"
+      ],
+      "statement": "Seien $f_1, f_2, dots : Omega -> [0, +oo]$ Lebesgue-messbar und punktweise existiere $f(x) := lim_(n -> oo) f_n(x)$ in $[0, +oo]$. Dann gilt:\n$integral_Omega f dif ell_d <= liminf_(n -> oo) integral_Omega f_n dif ell_d$.",
+      "proof": "Definiere $g_k := inf_(n >= k) f_n$ (messbar nach Satz 2.4). Dann ist $0 <= g_k <= g_(k+1)$ mit $g_k -> liminf f_n = f$ und $g_k <= f_n$ ($n >= k$). Satz 3.12 (Monotone Konvergenz) liefert $integral f = lim_(k -> oo) integral g_k <= liminf_(n -> oo) integral f_n$.",
+      "proved": true,
+      "role_note": "Verzichtet auf Monotonie von $(f_n)$ — der Preis ist eine Ungleichung statt Gleichheit. Direktes Bindeglied zwischen Satz 3.12 und Satz 3.31!",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.28",
+          "prerequisite": "Satz 2.4",
+          "page": 59,
+          "evidence": "„Zu k ∈ ℕ definieren wir die nach Satz 2.4 Lebesgue-messbare Funktion g_k = inf_{n≥k} fₙ.“ (S. 59)"
+        },
+        {
+          "dependent": "Satz 3.28",
+          "prerequisite": "Satz 3.12",
+          "page": 59,
+          "evidence": "„Satz 3.12 über monotone Konvergenz liefert also: ∫ f dℓ_d = lim ∫ g_k dℓ_d ≤ lim inf ∫ fₙ dℓ_d.“ (S. 59)"
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.29",
+      "type": "Korollar",
+      "name": "Fatou-Ungleichung mit $liminf$",
+      "chapter": 3,
+      "section": "3.7",
+      "page": 60,
+      "stage": "stage-convergence",
+      "subgroup": "sub-convergence-thms",
+      "importance": "supporting",
+      "order": 2,
+      "summary": "$integral_Omega liminf_(n -> oo) f_n dif ell_d <= liminf_(n -> oo) integral_Omega f_n dif ell_d$ ($f_n >= 0$)",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f_n : Omega -> [0, +oo]$ Lebesgue-messbar (ohne Konvergenzannahme!)"
+      ],
+      "statement": "Für beliebige messbare Funktionen $f_1, f_2, dots : Omega -> [0, +oo]$ gilt $integral_Omega liminf_(n -> oo) f_n dif ell_d <= liminf_(n -> oo) integral_Omega f_n dif ell_d$.",
+      "proof": "Übung (derselbe Beweis wie Satz 3.28 ohne Annahme, dass $lim f_n$ existiert).",
+      "proved": true,
+      "role_note": "Verallgemeinerte Fatou-Ungleichung, direkt angewandt in Lemma 3.30.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 3.29",
+          "prerequisite": "Satz 3.28",
+          "page": 60,
+          "evidence": "Fatou ohne Existenzannahme von lim fₙ, direkt wie Satz 3.28."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 3.30",
+      "type": "Lemma",
+      "name": "Fatou mit integrierbarer Schranke",
+      "chapter": 3,
+      "section": "3.7",
+      "page": 60,
+      "stage": "stage-convergence",
+      "subgroup": "sub-convergence-thms",
+      "importance": "supporting",
+      "order": 3,
+      "summary": "Unter-/Oberschranke $g in L^1$ erlaubt Fatou für vorzeichenbehaftete $f_n$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f_n : Omega -> overline(RR)$ messbar",
+        "$g : Omega -> overline(RR)$ Lebesgue-integrierbar"
+      ],
+      "statement": "Für messbare $f_n : Omega -> overline(RR)$ und integrierbares $g : Omega -> overline(RR)$ gelten:\n(i) $g <= f_n ==> integral_Omega liminf_(n -> oo) f_n dif ell_d <= liminf_(n -> oo) integral_Omega f_n dif ell_d$\n(ii) $f_n <= g ==> integral_Omega limsup_(n -> oo) f_n dif ell_d >= limsup_(n -> oo) integral_Omega f_n dif ell_d$",
+      "proof": "ad (i): Wende die Korollar-Variante des Lemmas von Fatou (Korollar 3.29 / Satz 3.28) auf die nichtnegativen Funktionen $g_n = f_n - g$ an (auf Nullmenge ${|g| = oo}$ auf $0$ gesetzt) und addiere $integral g in RR$. ad (ii): Analog mit $g - f_n >= 0$.",
+      "proved": true,
+      "role_note": "Technisches Scharnier zwischen Fatou (für $f_n >= 0$) und Majorisierter Konvergenz (für $|f_n| <= g$).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 3.30",
+          "prerequisite": "Korollar 3.29",
+          "page": 60,
+          "evidence": "„...wenden wir die Korollar-Variante des Lemmas von Fatou auf die nicht negativen Funktionen gₙ = fₙ − g an.“ (S. 60)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.31",
+      "type": "Satz",
+      "name": "Majorisierte (dominierte) Konvergenz (Lebesgue)",
+      "chapter": 3,
+      "section": "3.7",
+      "page": 61,
+      "stage": "stage-convergence",
+      "subgroup": "sub-convergence-thms",
+      "importance": "core",
+      "order": 4,
+      "summary": "$f_n -> f$ f.ü. und $|f_n| <= g in L^1 ==> integral f_n -> integral f$ und $norm(f - f_n)_1 -> 0$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f_n : Omega -> overline(RR)$ messbar mit $f(x) := lim_(n -> oo) f_n(x)$ f.ü.",
+        "integrierbare Majorante $g : Omega -> [0, +oo]$ mit $|f_n(x)| <= g(x)$ f.ü."
+      ],
+      "statement": "Gilt $f_n -> f$ fast überall und $|f_n| <= g$ fast überall für eine Lebesgue-integrierbare Majorante $g : Omega -> [0, +oo]$, so ist $f$ Lebesgue-integrierbar und es gelten:\n(i) $integral_Omega f dif ell_d = lim_(n -> oo) integral_Omega f_n dif ell_d$\n(ii) $lim_(n -> oo) integral_Omega |f - f_n| dif ell_d = 0$ ($L^1$-Konvergenz)",
+      "proof": "(I) Messbarkeit von $f$ folgt aus Satz 2.4, Integrierbarkeit der $f_n$ aus $0 <= |f_n| <= g$ (Satz 3.19). Anwendung beider Teile von Lemma 3.30 auf $-g <= f_n <= g$ f.ü. liefert $limsup integral f_n <= integral f <= liminf integral f_n$ in $RR$. (II) folgt durch Anwendung von (I) auf $tilde(f)_n = |f - f_n| <= 2 g$.",
+      "proved": true,
+      "role_note": "Wichtigster Konvergenzsatz für Anwendungen: Eine integrierbare Majorante $g$ legitimiert den Grenzwerttausch.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.31",
+          "prerequisite": "Satz 2.4",
+          "page": 61,
+          "evidence": "„Die Messbarkeit der punktweisen Grenzfunktion f ergibt sich aus Satz 2.4.“ (S. 61)"
+        },
+        {
+          "dependent": "Satz 3.31",
+          "prerequisite": "Satz 3.19",
+          "page": 61,
+          "evidence": "„Ferner sind die fₙ ... Lebesgue-integrierbar, da ihre Beträge integrierbar sind.“ (Satz 3.19, S. 61)"
+        },
+        {
+          "dependent": "Satz 3.31",
+          "prerequisite": "Lemma 3.30",
+          "page": 61,
+          "evidence": "„...erhalten aus den beiden Teilen des Lemmas [3.30] ... lim sup ∫fₙ ≤ ∫f ≤ lim inf ∫fₙ.“ (S. 61)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.32",
+      "type": "Satz",
+      "name": "Lebesgue-Kriterium für Riemann-Integrierbarkeit",
+      "chapter": 3,
+      "section": "3.8",
+      "page": 63,
+      "stage": "stage-convergence",
+      "subgroup": "sub-riemann-bridge",
+      "importance": "core",
+      "order": 1,
+      "summary": "Beschränktes $f : [a,b] -> RR$ Riemann-integr. $<==> f$ f.ü. stetig",
+      "prerequisites": [
+        "kompaktes Intervall $[a, b]$",
+        "beschränkte Funktion $f : [a, b] -> RR$"
+      ],
+      "statement": "Eine beschränkte Funktion $f : [a, b] -> RR$ ist genau dann Riemann-integrierbar über $[a, b]$, wenn $f$ fast überall auf $[a, b]$ stetig ist, d. h. die Unstetigkeitsmenge $D = {x in [a, b] : f \" unstetig in \" x}$ Lebesguemaß Null hat ($ell_1(D) = 0$).",
+      "proof": "Beweisidee: Zu $2^n$-Teilung wähle Treppenfunktionen $g_n <= f <= h_n$ entsprechend Unter-/Obersummen mit $g_n arrow.tr g$ und $h_n arrow.br h$. Monotone Konvergenz (Satz 3.12) liefert Riemann-Integrierbarkeit $<==> integral_([a,b]) (h - g) dif ell_1 = 0 <==> h = g$ f.ü. $<==> f$ stetig f.ü. (bis auf abzählbare Teilungspunkte).",
+      "proved": true,
+      "role_note": "Löst mit Mitteln der Maßtheorie exakt die Frage, welche Funktionen Riemann-integrierbar sind.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.32",
+          "prerequisite": "Satz 3.12",
+          "page": 63,
+          "evidence": "„Geschickte Anwendung des Satzes über monotone Konvergenz liefert auf gₙ ↗ g und hₙ ↘ h ...“ (S. 63)"
+        },
+        {
+          "dependent": "Satz 3.32",
+          "prerequisite": "Lemma 3.15",
+          "page": 63,
+          "evidence": "„0 = ∫_{[a,b]} (h − g) dℓ₁, also h = g fast überall.“ (Lemma 3.15, S. 63)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.33",
+      "type": "Satz",
+      "name": "Verträglichkeit von Riemann- und Lebesgue-Integral",
+      "chapter": 3,
+      "section": "3.8",
+      "page": 64,
+      "stage": "stage-convergence",
+      "subgroup": "sub-riemann-bridge",
+      "importance": "core",
+      "order": 2,
+      "summary": "Riemann-integrierbar $==>$ Lebesgue-integrierbar mit gleichem Integralwert",
+      "prerequisites": [
+        "$f : [a, b] -> RR$ Riemann-integrierbar"
+      ],
+      "statement": "Ist $f : [a, b] -> RR$ Riemann-integrierbar, so ist $f$ auch Lebesgue-integrierbar über $[a, b]$ und es gilt:\n$integral_([a,b]) f dif ell_1 = integral_a^b f(x) dif x$.",
+      "proof": "Beweisskizze (Übung): (I) Reduktion auf $f >= 0$. (II) Konstruktion einfacher Funktionen zu Riemannschen Ober-/Untersummen. (III) Grenzübergang zu Lebesgue-integrierbaren Funktionen, die f.ü. mit $f$ übereinstimmen.",
+      "proved": true,
+      "role_note": "Schlägt die Brücke zurück zur Analysis 1/2: Das Lebesgue-Integral ist eine echte Erweiterung des Riemann-Integrals.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.33",
+          "prerequisite": "Satz 3.32",
+          "page": 64,
+          "evidence": "Nutzt Approximation der Riemannschen Ober-/Untersummen durch einfache Funktionen (wie Satz 3.32)."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 3.35",
+      "type": "Lemma",
+      "name": "Linearität iterierter Integrale",
+      "chapter": 3,
+      "section": "3.9",
+      "page": 65,
+      "stage": "stage-prod",
+      "subgroup": "sub-product",
+      "importance": "supporting",
+      "order": 2,
+      "summary": "Linearkombination $a f + g$ doppelintegrierbarer Fktn. bleibt doppelintegrierbar",
+      "prerequisites": [
+        "$f, g : RR^d times RR^(d') -> RR$ (reellwertig!) doppelintegrierbar",
+        "$a in RR$"
+      ],
+      "statement": "Sind $f, g : RR^d times RR^(d') -> RR$ doppelintegrierbar und $a in RR$, so ist auch $a f + g$ doppelintegrierbar und es gilt:\n$integral_(RR^d) integral_(RR^(d')) (a f + g) dif ell_(d') dif ell_d = a integral_(RR^d) integral_(RR^(d')) f dif ell_(d') dif ell_d + integral_(RR^d) integral_(RR^(d')) g dif ell_(d') dif ell_d$ (analog umgekehrt).",
+      "proof": "Auf der Vereinigung der Nullmengen, wo $f(x, dot), g(x, dot)$ nicht quasiintegrierbar oder $|F(x)|, |G(x)| = +oo$ sind, bleibt das äußere Integral unverändert; innen und außen greift Satz 3.17.",
+      "proved": true,
+      "role_note": "Bereitet Schritt (II) für Treppenfunktionen in Cavalieri und Fubini vor.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 3.35",
+          "prerequisite": "Satz 3.17",
+          "page": 65,
+          "evidence": "Linearität des inneren und äußeren Integrals nach Satz 3.17."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 3.36",
+      "type": "Lemma",
+      "name": "Monotone Konvergenz iterierter Integrale",
+      "chapter": 3,
+      "section": "3.9",
+      "page": 66,
+      "stage": "stage-prod",
+      "subgroup": "sub-product",
+      "importance": "supporting",
+      "order": 3,
+      "summary": "Limes und iteriertes Integral vertauschen für monotone $f_n >= 0$ mit endlichem Sup.",
+      "prerequisites": [
+        "$f_n : RR^d times RR^(d') -> [0, +oo]$ doppelintegrierbar",
+        "(a) $f_n arrow.tr f$ mit $sup_n integral integral f_n < oo$ (in beiden Reihenfolgen) ODER (b) $f_n arrow.br f$"
+      ],
+      "statement": "Unter (a) ($f_n arrow.tr f$ mit beschränkten iterierten Integralen) oder (b) ($f_n arrow.br f$) ist auch $f = lim f_n$ doppelintegrierbar und es gilt:\n$integral_(RR^d) integral_(RR^(d')) lim_(n -> oo) f_n dif ell_(d')(y) dif ell_d(x) = lim_(n -> oo) integral_(RR^d) integral_(RR^(d')) f_n dif ell_(d')(y) dif ell_d(x)$ (analog umgekehrt).",
+      "proof": "Übung (zweifache Anwendung der monotonen Konvergenz bzw. majorisierten Konvergenz bei (b)).",
+      "proved": true,
+      "role_note": "Wird im Grenzübergang von Treppenfunktionen zu allgemeinen Funktionen in Cavalieri (Satz 3.37) und Fubini (Satz 3.38) genutzt.",
+      "kind": "thm",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Satz 3.37",
+      "type": "Satz",
+      "name": "Prinzip von Cavalieri",
+      "chapter": 3,
+      "section": "3.9",
+      "page": 66,
+      "stage": "stage-prod",
+      "subgroup": "sub-product",
+      "importance": "core",
+      "order": 4,
+      "summary": "Maß durch Integration der Schnitte: $ell_(d+d')(Omega) = integral_(RR^d) ell_(d')(Omega_x) dif ell_d(x)$",
+      "prerequisites": [
+        "$Omega in cal(M)_(d+d')$ mit endlichem Maß $ell_(d+d')(Omega) < +oo$"
+      ],
+      "statement": "Für $Omega in cal(M)_(d+d')$ mit $ell_(d+d')(Omega) < oo$ gelten:\n(i) Für $ell_d$-f.a. $x in RR^d$ ist der $x$-Schnitt $Omega_x = {y in RR^(d') : (x, y) in Omega}$ in $cal(M)_(d')$ mit $ell_(d')(Omega_x) < oo$.\n(ii) $m(x) = ell_(d')^*(Omega_x)$ ist integrierbar und erfüllt $integral_(RR^d) m dif ell_d = ell_(d+d')(Omega)$ (analog für $y$-Schnitte).",
+      "proof": "Beweisidee: (I) Produktquader $Q = P times R$ über Lemma 3.35 auf endliche Vereinigungen. (II) Offene Mengen über abzählbare Quader und Lemma 3.36(a). (III) $G_delta$-Mengen $inter U_n$ über Lemma 3.36(b). (IV) Beliebiges $Omega$ mittels Regularität (Satz 1.46) als $G_delta without N$ (Nullmenge separat).",
+      "proved": true,
+      "role_note": "Geometrischer Schlüssel für Indikatorfunktionen: Liefert Schritt (I) im Beweis von Fubini!",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.37",
+          "prerequisite": "Lemma 3.35",
+          "page": 68,
+          "evidence": "„Die Behauptung folgt nun aus wiederholter Anwendung von Lemma 3.35 auf 1_{Q₁}, ..., 1_{Q_N}.“ (S. 68)"
+        },
+        {
+          "dependent": "Satz 3.37",
+          "prerequisite": "Lemma 3.36",
+          "page": 68,
+          "evidence": "„...nutzen dann Lemma 3.36 mit Bedingung (a) für 1_{Ω_k} ↗ 1_Ω [und] Bedingung (b) für G_δ-Mengen.“ (S. 68)"
+        },
+        {
+          "dependent": "Satz 3.37",
+          "prerequisite": "Satz 1.46",
+          "page": 68,
+          "evidence": "Beliebiges messbares Ω als G_δ minus Nullmenge über Regularität (Satz 1.46)."
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.38",
+      "type": "Satz",
+      "name": "Satz von Fubini",
+      "chapter": 3,
+      "section": "3.9",
+      "page": 69,
+      "stage": "stage-prod",
+      "subgroup": "sub-product",
+      "importance": "core",
+      "order": 5,
+      "summary": "$f$ integrierbar $==> integral integral f dif ell_(d') dif ell_d = integral f dif ell_(d+d') = integral integral f dif ell_d dif ell_(d')$",
+      "prerequisites": [
+        "$f : RR^d times RR^(d') -> overline(RR)$ Lebesgue-integrierbar"
+      ],
+      "statement": "Ist $f : RR^d times RR^(d') -> overline(RR)$ Lebesgue-integrierbar, so ist $f$ auch doppelintegrierbar, und die iterierten Integrale stimmen mit dem Produktintegral überein:\n$integral_(RR^d) integral_(RR^(d')) f(x, y) dif ell_(d')(y) dif ell_d(x) = integral_(RR^(d+d')) f dif ell_(d+d') = integral_(RR^(d')) integral_(RR^d) f(x, y) dif ell_d(x) dif ell_(d')(y)$.",
+      "proof": "Beweisidee: (I) Indikatoren $bb(1)_Omega$ ($ell_(d+d')(Omega) < oo$) nach Cavalieri (Satz 3.37). (II) Treppenfunktionen per Lemma 3.35. (III) Nichtnegative integrierbare $g$ via $0 <= g_n arrow.tr g$ (Satz 2.13) und Lemma 3.36(a). (IV) Allgemeines $f = f^+ - f^-$ mittels Lemma 3.35.",
+      "proved": true,
+      "role_note": "Fubini (Hypothese: $f$ integrierbar!): Garantiert Existenz, Endlichkeit und Vertauschbarkeit iterierter Integrale.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.38",
+          "prerequisite": "Satz 3.37",
+          "page": 69,
+          "evidence": "„Beweisidee. Die Behauptung gilt nach Satz 3.37 (I) für messbare Indikatorfunktionen...“ (S. 69)"
+        },
+        {
+          "dependent": "Satz 3.38",
+          "prerequisite": "Lemma 3.35",
+          "page": 69,
+          "evidence": "„...und dann dank Lemma 3.35 auch für (II) Treppenfunktionen“ und (IV) f = f⁺ − f⁻ (S. 69)"
+        },
+        {
+          "dependent": "Satz 3.38",
+          "prerequisite": "Lemma 3.36",
+          "page": 69,
+          "evidence": "„...durch Approximation 0 ≤ gₙ ↗ g und Lemma 3.36 unter Bedingung (a).“ (S. 69)"
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.39",
+      "type": "Korollar",
+      "name": "Monotone Konvergenz iteriert (unbeschränkt)",
+      "chapter": 3,
+      "section": "3.9",
+      "page": 70,
+      "stage": "stage-prod",
+      "subgroup": "sub-product",
+      "importance": "supporting",
+      "order": 6,
+      "summary": "Lemma 3.36(a) gilt ohne Beschränktheit (evtl. $+oo = +oo$)",
+      "prerequisites": [
+        "$f_n : RR^d times RR^(d') -> [0, +oo]$ doppelintegrierbar (bzw. in $[0, +oo]$) mit $f_n arrow.tr f$"
+      ],
+      "statement": "Die Gleichungen aus Lemma 3.36 bleiben bei $f_n arrow.tr f$ richtig, wenn man auf die Beschränktheit der iterierten Integrale verzichtet (dann ggf. $+oo$ auf beiden Seiten).",
+      "proof": "Identisch zu Lemma 3.36(a), unter Zulassung von $+oo$ als Grenzwert.",
+      "proved": true,
+      "role_note": "Ermöglicht den Übergang zu Tonelli (Satz 3.41) ohne Endlichkeitsannahme.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 3.39",
+          "prerequisite": "Lemma 3.36",
+          "page": 70,
+          "evidence": "„Der Beweis ist praktisch identisch zu dem von Lemma 3.36 [ohne Beschränktheit].“ (S. 70)"
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.40",
+      "type": "Korollar",
+      "name": "Cavalieri für Mengen unendlichen Maßes",
+      "chapter": 3,
+      "section": "3.9",
+      "page": 70,
+      "stage": "stage-prod",
+      "subgroup": "sub-product",
+      "importance": "supporting",
+      "order": 7,
+      "summary": "Cavalieri-Schnittformel gilt für beliebige $Omega in cal(M)_(d+d')$ (auch $ell_(d+d')(Omega) = oo$)",
+      "prerequisites": [
+        "$Omega in cal(M)_(d+d')$ beliebig"
+      ],
+      "statement": "Für jedes $Omega in cal(M)_(d+d')$ sind für $ell_d$-f.a. $x in RR^d$ die Schnitte $Omega_x in cal(M)_(d')$, und $m(x) = ell_(d')^*(Omega_x)$ ist messbar mit $integral_(RR^d) m dif ell_d = ell_(d+d')(Omega)$.",
+      "proof": "Ausschöpfung $Omega_n = Omega inter [-n, n]^(d+d')$ (endliches Maß), Anwendung von Satz 3.37 auf $Omega_n$ und Monotone Konvergenz (Satz 3.12).",
+      "proved": true,
+      "role_note": "Schritt (I) für Tonelli (Satz 3.41).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 3.40",
+          "prerequisite": "Satz 3.37",
+          "page": 70,
+          "evidence": "„Im Fall ℓ_{d+d'}(Ω) < ∞ handelt es sich gerade um Satz 3.37; andernfalls auf Ωₙ = Ω ∩ [−n, n]^{d+d'}.“ (S. 70)"
+        },
+        {
+          "dependent": "Korollar 3.40",
+          "prerequisite": "Satz 3.12",
+          "page": 71,
+          "evidence": "„...folgt dann einerseits aus dem Satz über monotone Konvergenz (angewandt auf mₙ ↗ m)...“ (S. 71)"
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.41",
+      "type": "Satz",
+      "name": "Satz von Tonelli",
+      "chapter": 3,
+      "section": "3.9",
+      "page": 71,
+      "stage": "stage-prod",
+      "subgroup": "sub-product",
+      "importance": "core",
+      "order": 8,
+      "summary": "$f >= 0$ messbar $==>$ iterierte Integrale in $[0,+oo]$ gleich Produktintegral",
+      "prerequisites": [
+        "$f : RR^(d+d') -> [0, +oo]$ Lebesgue-messbar (ohne Integrierbarkeit!)"
+      ],
+      "statement": "Ist $f : RR^(d+d') -> [0, +oo]$ Lebesgue-messbar, so sind beide iterierten Integrale in $[0, +oo]$ definiert und stimmen mit dem Produktintegral überein:\n$integral_(RR^d) integral_(RR^(d')) f(x, y) dif ell_(d')(y) dif ell_d(x) = integral_(RR^(d+d')) f dif ell_(d+d') = integral_(RR^(d')) integral_(RR^d) f(x, y) dif ell_d(x) dif ell_(d')(y)$.",
+      "proof": "Analog zu Satz 3.38 (Fubini): (I) Indikatoren ggf. unendlichen Maßes (Korollar 3.40), (II) nichtnegative einfache Funktionen, (III) Approximation von unten und Korollar 3.39.",
+      "proved": true,
+      "role_note": "Tonelli (Hypothese: $f >= 0$ messbar!): erlaubt $+oo$ und dient vor allem dazu, Integrierbarkeit über $|f|$ zu testen (Korollar 3.42).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.41",
+          "prerequisite": "Korollar 3.40",
+          "page": 71,
+          "evidence": "Schritt (I) erlaubt Mengen unendlichen Maßes via Korollar 3.40 (analog zu Satz 3.38)."
+        },
+        {
+          "dependent": "Satz 3.41",
+          "prerequisite": "Korollar 3.39",
+          "page": 71,
+          "evidence": "„Nun liefert Schritt (III) die Behauptung mittels Korollar 3.39.“ (S. 71)"
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.42",
+      "type": "Korollar",
+      "name": "Satz von Fubini-Tonelli (kombiniert)",
+      "chapter": 3,
+      "section": "3.9",
+      "page": 71,
+      "stage": "stage-prod",
+      "subgroup": "sub-product",
+      "importance": "core",
+      "order": 9,
+      "summary": "Iteriertes Integral von $|f| < oo <==> f$ integrierbar $==>$ Fubini gilt",
+      "prerequisites": [
+        "$f : RR^(d+d') -> overline(RR)$ messbar"
+      ],
+      "statement": "Für jede messbare Funktion $f : RR^(d+d') -> overline(RR)$ gilt nach Tonelli:\n$integral_(RR^d) integral_(RR^(d')) |f(x, y)| dif ell_(d')(y) dif ell_d(x) = integral_(RR^(d+d')) |f| dif ell_(d+d') = integral_(RR^(d')) integral_(RR^d) |f(x, y)| dif ell_d(x) dif ell_(d')(y)$.\nIst eines dieser Integrale endlich, so ist $f$ integrierbar und beide iterierten Integrale von $f$ stimmen mit $integral f dif ell_(d+d')$ überein.",
+      "proof": "Kombination von Satz 3.41 (Tonelli auf $|f| >= 0$), Satz 3.19 ($f$ integrierbar $<==> |f|$ integrierbar) und Satz 3.38 (Fubini).",
+      "proved": true,
+      "role_note": "Standard-Arbeitssatz in der Praxis: Erst $|f|$ iteriert integrieren (Tonelli), bei Endlichkeit auf $f$ anwenden (Fubini).",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Korollar 3.42",
+          "prerequisite": "Satz 3.41",
+          "page": 71,
+          "evidence": "Wendet Satz 3.41 (Tonelli) auf |f| ≥ 0 an."
+        },
+        {
+          "dependent": "Korollar 3.42",
+          "prerequisite": "Satz 3.19",
+          "page": 71,
+          "evidence": "Endlichkeit von ∫ |f| liefert Integrierbarkeit von f (Satz 3.19)."
+        },
+        {
+          "dependent": "Korollar 3.42",
+          "prerequisite": "Satz 3.38",
+          "page": 71,
+          "evidence": "Für integrierbares f liefert Satz 3.38 (Fubini) die Vertauschbarkeit."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 3.43",
+      "type": "Lemma",
+      "name": "1D-Substitutionsregel mit Betrag",
+      "chapter": 3,
+      "section": "3.10",
+      "page": 72,
+      "stage": "stage-prod",
+      "subgroup": "sub-transform",
+      "importance": "supporting",
+      "order": 1,
+      "summary": "$integral_RR f dif ell_1 = integral_RR (f compose phi) |phi'| dif ell_1$ für stetiges $f$ mit komp. Träger",
+      "prerequisites": [
+        "$f : RR -> RR$ stetig mit kompaktem Träger",
+        "$phi : RR -> RR$ in $C^1$ mit $phi'(x) != 0 forall x$"
+      ],
+      "statement": "Für stetiges $f : RR -> RR$ mit kompaktem Träger und $phi in C^1(RR)$ mit $phi'(x) != 0$ für alle $x in RR$ gilt $integral_RR f dif ell_1 = integral_RR (f compose phi) |phi'| dif ell_1$.",
+      "proof": "$phi'$ wechselt kein Vorzeichen, also ist $phi$ streng monoton; die Betragsstriche an $|phi'|$ ersetzen das Vertauschen der Integrationsgrenzen bei fallendem $phi$ (über Satz 3.33 und klassische Substitution).",
+      "proved": true,
+      "role_note": "1D-Motivation für $|det D Phi|$ statt $det D Phi$ im mehrdimensionalen Fall.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Lemma 3.43",
+          "prerequisite": "Satz 3.33",
+          "page": 72,
+          "evidence": "Überträgt klassische 1D-Substitutionsregel auf das Lebesgue-Integral (Satz 3.33)."
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.45",
+      "type": "Satz",
+      "name": "Bildmaß-Abschätzung unter $C^1$-Diffeomorphismen",
+      "chapter": 3,
+      "section": "3.10",
+      "page": 73,
+      "stage": "stage-prod",
+      "subgroup": "sub-transform",
+      "importance": "core",
+      "order": 3,
+      "summary": "$Phi(Omega) in cal(M)_d$ und $ell_d(Phi(Omega)) <= integral_Omega |det D Phi| dif ell_d$",
+      "prerequisites": [
+        "$U, V subset RR^d$ offen",
+        "$Phi : U -> V$ $C^1$-Diffeomorphismus",
+        "$Omega subset U$ Lebesgue-messbar"
+      ],
+      "statement": "Sind $U, V subset RR^d$ offen und $Phi : U -> V$ ein $C^1$-Diffeomorphismus, so gilt für alle Lebesgue-messbaren $Omega subset U$:\n$Phi(Omega) in cal(M)_d$ und $ell_d(Phi(Omega)) <= integral_Omega |det D Phi| dif ell_d$.",
+      "proof": "(I) Auf kompaktem $K subset U$ approximiert man $Phi$ auf kleinen Quadern durch die Linearisierung $D Phi|_x$, schätzt das Bildvolumen mittels Kubatur/Fubini (Satz 3.38) sowie majorisierter Konvergenz (Satz 3.31) ab. (II) Übergang zu beliebigen offenen Teilmengen $U_n arrow.tr U$ mit monotoner Konvergenz (Satz 3.12). (III) Nullmengen werden auf Nullmengen abgebildet; mit Regularität (Satz 1.46) folgt Messbarkeit von $Phi(Omega)$ und die Ungleichung.",
+      "proved": true,
+      "role_note": "Entscheidende Vorarbeit: Mit nur der Ungleichung $<=$ folgt die Gleichheit in Satz 3.46 durch Anwenden auf $Phi^(-1)$!",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.45",
+          "prerequisite": "Definition 3.44",
+          "page": 73,
+          "evidence": "Nutzt Stetigkeit und Invertierbarkeit von DΦ eines C¹-Diffeomorphismus (Definition 3.44)."
+        },
+        {
+          "dependent": "Satz 3.45",
+          "prerequisite": "Satz 3.38",
+          "page": 73,
+          "evidence": "„...über eine offene und damit messbare Menge können wir nun den Satz von Fubini nutzen.“ (S. 73)"
+        },
+        {
+          "dependent": "Satz 3.45",
+          "prerequisite": "Satz 3.31",
+          "page": 75,
+          "evidence": "„Satz 3.31 von der majorisierten Konvergenz liefert also ℓ*d(Φ(R)) ≤ ... ∫_R |det DΦ| dℓ_d.“ (S. 75)"
+        },
+        {
+          "dependent": "Satz 3.45",
+          "prerequisite": "Satz 3.12",
+          "page": 75,
+          "evidence": "„Die Behauptung für U folgt mit dem Satz über monotone Konvergenz und 1_{Ω∩Uₙ} ↗ 1_Ω.“ (S. 73–75)"
+        },
+        {
+          "dependent": "Satz 3.45",
+          "prerequisite": "Satz 1.46",
+          "page": 75,
+          "evidence": "Überträgt Messbarkeit und Maßschranke mittels Regularität (Satz 1.46) auf alle messbaren Ω ⊂ U."
+        }
+      ]
+    },
+    {
+      "id": "Satz 3.46",
+      "type": "Satz",
+      "name": "Transformationsformel",
+      "chapter": 3,
+      "section": "3.10",
+      "page": 76,
+      "stage": "stage-prod",
+      "subgroup": "sub-transform",
+      "importance": "core",
+      "order": 4,
+      "summary": "$integral_V f dif ell_d = integral_U (f compose Phi) |det D Phi| dif ell_d$",
+      "prerequisites": [
+        "$U, V subset RR^d$ offen",
+        "$Phi : U -> V$ $C^1$-Diffeomorphismus",
+        "$f : V -> overline(RR)$ messbar bzw. quasiintegrierbar"
+      ],
+      "statement": "Sind $U, V subset RR^d$ offen und $Phi : U -> V$ ein $C^1$-Diffeomorphismus, so ist für messbares $f : V -> RR$ auch $f compose Phi : U -> RR$ messbar, und für quasiintegrierbares $f$ gilt:\n$integral_V f dif ell_d = integral_U (f compose Phi) |det D Phi| dif ell_d$.",
+      "proof": "Beweisidee: (I) Für $f >= 0$ genügt die Ungleichung $<=$, da Anwendung derselben auf $g = (f compose Phi)|det D Phi|$ mit $Phi^(-1)$ dank $|det D Phi| |det D(Phi^(-1))| = 1$ sofort $>=$ liefert. (II) Satz 3.45 liefert die Aussage für Indikatorfunktionen $bb(1)_(tilde(Omega))$; Linearität für einfache Funktionen, Satz 3.9 und Monotone Konvergenz (Satz 3.12) liefern alle $f >= 0$; Zerlegung $f = f^+ - f^-$ den allgemeinen Fall. (Polarkoordinaten-Beispiel S. 75–76: mit $Phi(r, phi) = (r cos phi, r sin phi)$ und $|det D Phi| = r$ plus Fubini folgt Kreisflächeninhalt $pi R^2$.)",
+      "proved": true,
+      "role_note": "Krönender Abschluss des Kurses: $|det D Phi|$ misst die lokale Volumenverzerrung bei Koordinatentransformationen.",
+      "kind": "thm",
+      "proof_dependencies": [
+        {
+          "dependent": "Satz 3.46",
+          "prerequisite": "Satz 3.45",
+          "page": 76,
+          "evidence": "„(II) Satz 3.45 liefert nun die Aussage für Indikatorfunktionen messbarer Mengen.“ (S. 77)"
+        },
+        {
+          "dependent": "Satz 3.46",
+          "prerequisite": "Satz 3.9",
+          "page": 77,
+          "evidence": "„...einfacher messbarer Funktionen und Satz 3.9 auf der linken Seite sowie dem Satz über monotone Konvergenz...“ (S. 77)"
+        },
+        {
+          "dependent": "Satz 3.46",
+          "prerequisite": "Satz 3.12",
+          "page": 77,
+          "evidence": "„...sowie dem Satz über monotone Konvergenz für (fₙ ◦ Φ)|det DΦ| ↗ (f ◦ Φ)|det DΦ|.“ (S. 77)"
+        }
+      ]
+    }
+  ],
+  "defs": [
+    {
+      "id": "Definition 1.1",
+      "type": "Definition",
+      "name": "Schweres Maßproblem",
+      "chapter": 1,
+      "section": "1.1",
+      "page": 8,
+      "stage": "stage-measure",
+      "subgroup": "sub-obstruction",
+      "importance": "core",
+      "order": 1,
+      "inclusion_box": "set-power",
+      "summary": "Maß auf $cal(P)(RR^d)$: $sigma$-additiv, normiert, bewegungsinvariant",
+      "prerequisites": [
+        "Grundraum $RR^d$",
+        "Potenzmenge $cal(P)(RR^d)$"
+      ],
+      "statement": "Gesucht ist eine Abbildung $mu : cal(P)(RR^d) -> [0, +oo]$ mit:\n(i) $mu(emptyset) = 0$\n(ii) $sigma$-Additivität: $mu(union.dot.big_(k >= 1) A_k) = sum_(k=1)^oo mu(A_k)$ für paarweise disjunkte $A_k in cal(P)(RR^d)$\n(iii) Normierung: $mu([0, 1]^d) = 1$\n(iv) Bewegungsinvarianz: $mu(b(A)) = mu(A)$ für alle $A subset RR^d$ und jede starre Bewegung $b : RR^d -> RR^d$",
+      "proof": null,
+      "proved": false,
+      "role_note": "Formuliert die Wunschaxiome eines idealen Volumens auf allen Teilmengen des $RR^d$.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.3",
+      "type": "Definition",
+      "name": "Leichtes Maßproblem (Inhaltsproblem)",
+      "chapter": 1,
+      "section": "1.1",
+      "page": 8,
+      "stage": "stage-measure",
+      "subgroup": "sub-obstruction",
+      "importance": "supporting",
+      "order": 3,
+      "inclusion_box": "set-power",
+      "summary": "Inhalt auf $cal(P)(RR^d)$ mit nur endlicher Additivität",
+      "prerequisites": [
+        "Grundraum $RR^d$",
+        "Potenzmenge $cal(P)(RR^d)$"
+      ],
+      "statement": "Gesucht ist $mu : cal(P)(RR^d) -> [0, +oo]$ mit:\n(i) $mu(emptyset) = 0$\n(ii') Endliche Additivität: $mu(union.dot.big_(k=1)^n A_k) = sum_(k=1)^n mu(A_k)$ für paarweise disjunkte $A_1, dots, A_n in cal(P)(RR^d)$\n(iii) $mu([0, 1]^d) = 1$\n(iv) Bewegungsinvarianz: $mu(b(A)) = mu(A)$",
+      "proof": null,
+      "proved": false,
+      "role_note": "Schwächt $sigma$-Additivität zu endlicher Additivität ab, um zu prüfen, ob dann ein Maß auf ganz $cal(P)(RR^d)$ existiert.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.6",
+      "type": "Definition",
+      "name": "Jordanscher Inhalt",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 10,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "core",
+      "order": 1,
+      "summary": "Innerer $lambda_*(A)$ und äußerer $lambda^*(A)$ Jordaninhalt; Jordan-messbar",
+      "prerequisites": [
+        "$A subset RR^d$ nichtleer und beschränkt",
+        "endliche Vereinigungen $S_i(A), S_a(A)$ kompakter Quader"
+      ],
+      "statement": "Mit $S_i(A)$ (endl. Vereinigungen kompakter Quader $subset A$) und $S_a(A)$ (endl. Überdeckungen durch kompakte Quader $supset A$) definieren wir:\n1. Innerer Jordaninhalt: $lambda_*(A) := sup { op(\"vol\")_d (S) : S in S_i(A) }$\n2. Äußerer Jordaninhalt: $lambda^*(A) := inf { op(\"vol\")_d (S) : S in S_a(A) }$\n3. $A$ heißt Jordan-messbar, falls $lambda_*(A) = lambda^*(A)$ ($=: lambda(A)$).\n4. $lambda_*(emptyset) = lambda^*(emptyset) := 0$.\n5. Gilt $lambda^*(A) = 0$, heißt $A$ Jordan-Nullmenge.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Erste konstruktive Volumen-Definition über endliche Quaderapproximationen für beschränkte Mengen.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.14",
+      "type": "Definition",
+      "name": "Mengenring und Algebra",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 14,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "supporting",
+      "order": 9,
+      "summary": "Ring: enthält $emptyset$, abgeschlossen unter $union$ und $without$",
+      "prerequisites": [
+        "Grundmenge $Omega$",
+        "Mengensystem $cal(R) subset cal(P)(Omega)$"
+      ],
+      "statement": "Eine Familie $cal(R) subset cal(P)(Omega)$ heißt Ring über $Omega$, falls:\n(i) $emptyset in cal(R)$\n(ii) $A, B in cal(R) ==> A union B in cal(R)$\n(iii) $A, B in cal(R) ==> A without B in cal(R)$\nGilt zusätzlich $Omega in cal(R)$, heißt $cal(R)$ eine Algebra über $Omega$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Abstrahiert die algebraische Struktur der Jordan-messbaren Mengen (noch keine $sigma$-Algebra!).",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.16",
+      "type": "Definition",
+      "name": "Inhalt auf einem Ring",
+      "chapter": 1,
+      "section": "1.2",
+      "page": 15,
+      "stage": "stage-measure",
+      "subgroup": "sub-jordan",
+      "importance": "supporting",
+      "order": 11,
+      "summary": "Endlich additive Abbildung $mu : cal(R) -> [0, oo]$ mit $mu(emptyset)=0$",
+      "prerequisites": [
+        "Ring $cal(R) subset cal(P)(Omega)$ über $Omega$"
+      ],
+      "statement": "Auf einem Ring $cal(R) subset cal(P)(Omega)$ heißt $mu : cal(R) -> [0, oo]$ ein Inhalt auf $cal(R)$, falls:\n(i) $mu(emptyset) = 0$\n(ii') $mu(A union B) = mu(A) + mu(B)$ für $A, B in cal(R)$ mit $A inter B = emptyset$",
+      "proof": null,
+      "proved": false,
+      "role_note": "Ordnet den Jordaninhalt als Vorstufe zu einem echten ($sigma$-additiven) Maß ein.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.17",
+      "type": "Definition",
+      "name": "Limes superior und inferior von Mengenfolgen",
+      "chapter": 1,
+      "section": "1.3",
+      "page": 16,
+      "stage": "stage-measure",
+      "subgroup": "sub-outer",
+      "importance": "supporting",
+      "order": 1,
+      "summary": "$limsup A_n$, $liminf A_n$ und Konvergenz von Mengenfolgen",
+      "prerequisites": [
+        "Grundmenge $Omega != emptyset$",
+        "Folge $(A_n)_n$ mit $A_n subset Omega$"
+      ],
+      "statement": "Für eine Mengenfolge $(A_n)_n$ in $Omega$ definieren wir:\n1. $limsup_(n -> oo) A_n = inter.big_(n=1)^oo union.big_(k=n)^oo A_k = {x in Omega : x in A_n \" für unendlich viele \" n}$\n2. $liminf_(n -> oo) A_n = union.big_(n=1)^oo inter.big_(k=n)^oo A_k = {x in Omega : exists n_0 forall n >= n_0 : x in A_n}$\n3. Konvergenz $lim_(n -> oo) A_n = A$, falls $limsup A_n = liminf A_n = A$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Führt Mengenlimes-Notation für den Umgang mit abzählbar unendlichen Mengenfamilien ein.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.18",
+      "type": "Definition",
+      "name": "Äußeres Lebesguemaß",
+      "chapter": 1,
+      "section": "1.3",
+      "page": 16,
+      "stage": "stage-measure",
+      "subgroup": "sub-outer",
+      "importance": "core",
+      "order": 2,
+      "inclusion_box": "set-power",
+      "summary": "$ell_d^*(A) = inf sum_(k=1)^oo op(\"vol\")_d (Q_k)$ über abzählbare Überdeckungen",
+      "prerequisites": [
+        "$A subset RR^d$ beliebig",
+        "abzählbar viele beschr. halboffene Quader $Q_1, Q_2, dots$"
+      ],
+      "statement": "Für beliebiges $A subset RR^d$ heißt\n$ell_d^*(A) := inf { sum_(k=1)^oo op(\"vol\")_d (Q_k) : A subset union.big_(k >= 1) Q_k, \" \" Q_k \" beschr. halboffene Quader\" }$\ndas äußere ($d$-dimensionale) Lebesguemaß von $A$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Ersetzt endliche durch abzählbare Quaderüberdeckungen und definiert $ell_d^*$ auf ganz $cal(P)(RR^d)$.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.22",
+      "type": "Definition",
+      "name": "Äußeres Maß",
+      "chapter": 1,
+      "section": "1.3",
+      "page": 18,
+      "stage": "stage-measure",
+      "subgroup": "sub-outer",
+      "importance": "supporting",
+      "order": 6,
+      "summary": "$mu^* : cal(P)(Omega) -> [0, +oo]$ mit $mu^*(emptyset)=0$, Monotonie, $sigma$-Subadditivität",
+      "prerequisites": [
+        "Grundmenge $Omega$"
+      ],
+      "statement": "Eine monotone, $sigma$-subadditive Abbildung $mu^* : cal(P)(Omega) -> [0, +oo]$ mit $mu^*(emptyset) = 0$ heißt äußeres Maß über $Omega$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Allgemeiner Rahmen für die Carathéodory-Konstruktion (vgl. Bemerkung 1.40).",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.24",
+      "type": "Definition",
+      "name": "Carathéodory-Messbarkeit",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 20,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "core",
+      "order": 1,
+      "inclusion_box": "set-measurable",
+      "summary": "$ell_d^*(B) = ell_d^*(B inter A) + ell_d^*(B without A)$ für alle $B subset RR^d$",
+      "prerequisites": [
+        "äußeres Lebesguemaß $ell_d^*$",
+        "$A subset RR^d$"
+      ],
+      "statement": "Eine Menge $A subset RR^d$ heißt Lebesgue-messbar ($A in cal(M)_d$), wenn für jede Testmenge $B subset RR^d$ gilt:\n$ell_d^*(B) = ell_d^*(B inter A) + ell_d^*(B without A)$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Das Carathéodory-Spaltungskriterium filtert aus $cal(P)(RR^d)$ genau die Mengen $cal(M)_d$ heraus, auf denen $ell_d^*$ additiv arbeitet.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.33",
+      "type": "Definition",
+      "name": "$sigma$-Algebra",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 23,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "core",
+      "order": 10,
+      "inclusion_box": "set-measurable",
+      "summary": "System $cal(F) subset cal(P)(Omega)$ mit $emptyset in cal(F)$, $A^c$, $union.big_(n >= 1) A_n$",
+      "prerequisites": [
+        "nichtleere Grundmenge $Omega$"
+      ],
+      "statement": "Ein System $cal(F) subset cal(P)(Omega)$ heißt $sigma$-Algebra über $Omega$, falls:\n(i) $emptyset in cal(F)$\n(ii) $A_1, A_2, dots in cal(F) ==> union.big_(n >= 1) A_n in cal(F)$\n(iii) $A in cal(F) ==> A^c in cal(F)$",
+      "proof": null,
+      "proved": false,
+      "role_note": "Präzisiert die algebraische Struktur von $cal(M)_d$ als Definitionsbereich eines Maßes.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.37",
+      "type": "Definition",
+      "name": "Erzeugte $sigma$-Algebra und Borelmengen",
+      "chapter": 1,
+      "section": "1.4",
+      "page": 26,
+      "stage": "stage-measure",
+      "subgroup": "sub-caratheodory",
+      "importance": "core",
+      "order": 14,
+      "inclusion_box": "set-borel",
+      "summary": "$sigma(cal(G))$ und Borelsche $sigma$-Algebra $cal(B)_d subset cal(M)_d subset.neq cal(P)(RR^d)$",
+      "prerequisites": [
+        "Erzeugendensystem $cal(G) subset cal(P)(Omega)$",
+        "offene Mengen des $RR^d$"
+      ],
+      "statement": "1. $sigma(cal(G))$ ist die kleinste $sigma$-Algebra über $Omega$, die $cal(G)$ enthält.\n2. $cal(B)_d$ ist die von den offenen Teilmengen des $RR^d$ erzeugte Borelsche $sigma$-Algebra; ihre Elemente heißen Borelmengen.\nEs gilt $cal(B)_d subset cal(M)_d subset.neq cal(P)(RR^d)$ (mit Vitali-Beispiel 5).",
+      "proof": null,
+      "proved": false,
+      "role_note": "Definiert $cal(B)_d$ als echtes Teilsystem innerhalb $cal(M)_d$, streng getrennt von den Jordan-messbaren Mengen.",
+      "kind": "def",
+      "proof_dependencies": [
+        {
+          "dependent": "Definition 1.37",
+          "prerequisite": "Lemma 1.36",
+          "page": 26,
+          "evidence": "„Damit ergibt die folgende Definition Sinn“ (Durchschnitt aller σ-Algebren nach Lemma 1.36)."
+        }
+      ]
+    },
+    {
+      "id": "Definition 1.38",
+      "type": "Definition",
+      "name": "Lebesguemaß $ell_d$",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 27,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "core",
+      "order": 1,
+      "summary": "Einschränkung $ell_d := ell_d^* |_(cal(M)_d)$ ist das $d$-dim. Lebesguemaß",
+      "prerequisites": [
+        "$sigma$-Algebra $cal(M)_d$",
+        "äußeres Lebesguemaß $ell_d^*$"
+      ],
+      "statement": "Die Einschränkung $ell_d : cal(M)_d -> [0, +oo]$, $ell_d(A) := ell_d^*(A)$ für $A in cal(M)_d$, heißt $d$-dimensionales Lebesguemaß (auf $cal(B)_d$: Borel-Lebesguesches Maß).",
+      "proof": null,
+      "proved": false,
+      "role_note": "Krönt die Konstruktion aus 1.3–1.4: das eigentliche Lebesguemaß auf $cal(M)_d$.",
+      "kind": "def",
+      "proof_dependencies": [
+        {
+          "dependent": "Definition 1.38",
+          "prerequisite": "Satz 1.34",
+          "page": 27,
+          "evidence": "„Das ergibt sich aus den Eigenschaften des äußeren Lebesguemaßes (Satz 1.21(i) und Satz 1.34).“ (S. 27)"
+        }
+      ]
+    },
+    {
+      "id": "Definition 1.39",
+      "type": "Definition",
+      "name": "Maß und Maßraum",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 27,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "core",
+      "order": 2,
+      "summary": "Maß $mu$ auf $sigma$-Algebra $cal(F)$ mit Maßraum $(Omega, cal(F), mu)$",
+      "prerequisites": [
+        "nichtleere Menge $Omega$",
+        "$sigma$-Algebra $cal(F)$ über $Omega$"
+      ],
+      "statement": "Eine Abbildung $mu : cal(F) -> [0, +oo]$ heißt Maß auf $cal(F)$, falls:\n(i) $mu(emptyset) = 0$\n(ii) $sigma$-Additivität: $mu(union.dot.big_(n >= 1) A_n) = sum_(n=1)^oo mu(A_n)$ für paarweise disjunkte $A_n in cal(F)$.\nDas Tripel $(Omega, cal(F), mu)$ heißt Maßraum.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Stellt das abstrakte Fundament bereit (Beispiele: Lebesguemaß, Zählmaß, Diracmaß).",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.41",
+      "type": "Definition",
+      "name": "$sigma$-Endlichkeit",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 28,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "supporting",
+      "order": 4,
+      "summary": "$mu$ $sigma$-endlich, falls $Omega = union.big_(n >= 1) A_n$ mit $mu(A_n) < oo$",
+      "prerequisites": [
+        "Maßraum $(Omega, cal(F), mu)$"
+      ],
+      "statement": "Ein Maß $mu : cal(F) -> [0, +oo]$ heißt $sigma$-endlich, falls eine Folge $(A_n)_n$ in $cal(F)$ mit $mu(A_n) < oo$ für alle $n in NN$ und $Omega = union.big_(n >= 1) A_n$ existiert (z. B. $ell_d$ via $[-n,n]^d$).",
+      "proof": null,
+      "proved": false,
+      "role_note": "Wichtige Eigenschaft von $ell_d$, um Unendlichkeit durch Ausschöpfung zu kontrollieren.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.43",
+      "type": "Definition",
+      "name": "Vollständiger Maßraum",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 29,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "supporting",
+      "order": 6,
+      "summary": "Teilmengen von Nullmengen sind messbar mit Maß 0",
+      "prerequisites": [
+        "Maßraum $(Omega, cal(F), mu)$"
+      ],
+      "statement": "Ein Maßraum $(Omega, cal(F), mu)$ heißt vollständig, wenn für jede Nullmenge $N in cal(F)$ mit $mu(N) = 0$ und jede Teilmenge $A subset N$ gilt: $A in cal(F)$ und $mu(A) = 0$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Unterscheidet $(RR^d, cal(M)_d, ell_d)$ (vollständig) vom Borel-Lebesgue-Maß auf $cal(B)_d$ (nicht vollständig).",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 1.45",
+      "type": "Definition",
+      "name": "Vervollständigung",
+      "chapter": 1,
+      "section": "1.5",
+      "page": 30,
+      "stage": "stage-measure",
+      "subgroup": "sub-measurespace",
+      "importance": "supporting",
+      "order": 8,
+      "summary": "$(Omega, hat(cal(F)), hat(mu))$ heißt Vervollständigung von $(Omega, cal(F), mu)$",
+      "prerequisites": [
+        "Satz 1.44"
+      ],
+      "statement": "Der Maßraum $(Omega, hat(cal(F)), hat(mu))$ aus Satz 1.44 heißt Vervollständigung von $(Omega, cal(F), mu)$ (unabhängig von der konkreten Zerlegung $A union B$).",
+      "proof": null,
+      "proved": false,
+      "role_note": "Benennt die konstruierte Erweiterung.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 2.1",
+      "type": "Definition",
+      "name": "Lebesgue-messbare Funktion",
+      "chapter": 2,
+      "section": "2.1",
+      "page": 33,
+      "stage": "stage-functions",
+      "subgroup": "sub-levelsets",
+      "importance": "core",
+      "order": 1,
+      "inclusion_box": "fn-measurable",
+      "summary": "$f : Omega -> overline(RR)$ messbar $<==> {f <= c} in cal(M)_d$ für alle $c in RR$",
+      "prerequisites": [
+        "$Omega subset RR^d$ Lebesgue-messbar ($Omega in cal(M)_d$)",
+        "numerische Funktion $f : Omega -> overline(RR)$"
+      ],
+      "statement": "Zur Lebesgue-messbaren Menge $Omega subset RR^d$ heißt $f : Omega -> overline(RR)$ Lebesgue-Borel-messbar (kurz: Lebesgue-messbar), falls für alle $c in RR$ gilt:\n$f^(-1)([-oo, c]) = {x in Omega : f(x) <= c} in cal(M)_d$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Verbindet Kapitel 1 mit Kapitel 2: Messbarkeit einer Funktion heißt Messbarkeit ihrer Subniveaumengen.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 2.6",
+      "type": "Definition",
+      "name": "Allgemeine $cal(F)$-$cal(F)'$-Messbarkeit",
+      "chapter": 2,
+      "section": "2.1",
+      "page": 36,
+      "stage": "stage-functions",
+      "subgroup": "sub-levelsets",
+      "importance": "supporting",
+      "order": 6,
+      "summary": "$f : Omega -> Omega'$ heißt $cal(F)$-$cal(F)'$-messbar, falls $f^(-1)(A') in cal(F)$",
+      "prerequisites": [
+        "$sigma$-Algebren $cal(F)$ über $Omega$ und $cal(F)'$ über $Omega'$"
+      ],
+      "statement": "Sind $cal(F)$ und $cal(F)'$ $sigma$-Algebren über $Omega$ bzw. $Omega'$, so heißt $f : Omega -> Omega'$ $cal(F)$-$cal(F)'$-messbar, falls $f^(-1)(A') in cal(F)$ für alle $A' in cal(F)'$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Abstrakte Fassung der Messbarkeit zwischen beliebigen Messräumen (konsistent mit Def. 2.1 für $cal(F)' = cal(B)_1$).",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 2.7",
+      "type": "Definition",
+      "name": "Einfache Funktion",
+      "chapter": 2,
+      "section": "2.2",
+      "page": 36,
+      "stage": "stage-functions",
+      "subgroup": "sub-simple",
+      "importance": "core",
+      "order": 1,
+      "inclusion_box": "fn-simple",
+      "summary": "$f = sum_(n=1)^N a_n bb(1)_(A_n)$ mit $a_n in overline(RR)$, $A_n subset Omega$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$"
+      ],
+      "statement": "Eine Funktion $f : Omega -> overline(RR)$ auf $Omega in cal(M)_d$ heißt einfache Funktion, falls sie als $f = sum_(n=1)^N a_n bb(1)_(A_n)$ mit $a_n in overline(RR)$ und $A_n subset Omega$ geschrieben werden kann.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Endlichwertige Bausteine — noch ohne Endlichkeitsforderung an $ell_d(A_n)$ oder Reellwertigkeit.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 2.11",
+      "type": "Definition",
+      "name": "Treppenfunktion $T(Omega)$",
+      "chapter": 2,
+      "section": "2.2",
+      "page": 37,
+      "stage": "stage-functions",
+      "subgroup": "sub-simple",
+      "importance": "core",
+      "order": 5,
+      "inclusion_box": "fn-step",
+      "summary": "Reelle einfache Funktion in Standarddarstellung mit $ell_d(A_n) < +oo$ ($a_n != 0$)",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "einfache Funktion in Standarddarstellung"
+      ],
+      "statement": "Eine in Standarddarstellung geschriebene, reellwertige einfache Funktion $f = sum_(n=1)^N a_n bb(1)_(A_n)$ ($a_n in RR$) heißt Treppenfunktion ($f in T(Omega)$), wenn alle $A_n$ Lebesgue-messbar sind und $ell_d(A_n) < +oo$ für alle $n$ mit $a_n != 0$ gilt.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Echte Teilklasse der einfachen messbaren Funktionen: garantiert endliche Integrale in Stufe C (3.2)!",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 3.1",
+      "type": "Definition",
+      "name": "Integral für Treppenfunktionen",
+      "chapter": 3,
+      "section": "3.2",
+      "page": 45,
+      "stage": "stage-integral",
+      "subgroup": "sub-step",
+      "importance": "core",
+      "order": 1,
+      "summary": "$integral_Omega f dif ell_d := sum_(n=1)^N a_n ell_d(A_n)$ für $f in T(Omega)$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "Treppenfunktion $f = sum_(n=1)^N a_n bb(1)_(A_n) in T(Omega)$"
+      ],
+      "statement": "Für eine Treppenfunktion $f = sum_(n=1)^N a_n bb(1)_(A_n) in T(Omega)$ definieren wir:\n$integral_Omega f dif ell_d := sum_(n=1)^N a_n ell_d(A_n) in RR$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Erste Treppenstufe der Integralkonstruktion: endliche gewichtete Maßsumme (immer reell, da $ell_d(A_n) < oo$ für $a_n != 0$).",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 3.4",
+      "type": "Definition",
+      "name": "Integral nichtnegativer einfacher Funktionen",
+      "chapter": 3,
+      "section": "3.3",
+      "page": 46,
+      "stage": "stage-integral",
+      "subgroup": "sub-simple-nonneg",
+      "importance": "core",
+      "order": 1,
+      "summary": "$integral_Omega f dif ell_d = sum_(k=1)^K y_k ell_d({f = y_k}) in [0, +oo]$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f : Omega -> [0, +oo]$ messbar und einfach"
+      ],
+      "statement": "Für eine messbare einfache Funktion $f : Omega -> [0, +oo]$ mit paarweise verschiedenen Werten $y_1, dots, y_K in [0, +oo]$ definieren wir:\n$integral_Omega f dif ell_d := sum_(k=1)^K y_k ell_d({f = y_k}) in [0, +oo]$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Zweite Treppenstufe: Lässt Mengen mit Maß $+oo$ sowie den Funktionswert $+oo$ zu, da $f >= 0$ ($0 dot (+oo) = 0$, keine Differenzen $+oo - oo$).",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 3.8",
+      "type": "Definition",
+      "name": "Integral nichtnegativer messbarer Funktionen",
+      "chapter": 3,
+      "section": "3.4",
+      "page": 49,
+      "stage": "stage-integral",
+      "subgroup": "sub-nonneg",
+      "importance": "core",
+      "order": 1,
+      "summary": "$integral_Omega f dif ell_d := sup { integral_Omega g dif ell_d : g \" einfach, \" 0 <= g <= f }$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f : Omega -> [0, +oo]$ Lebesgue-messbar"
+      ],
+      "statement": "Für eine Lebesgue-messbare Funktion $f : Omega -> [0, +oo]$ definieren wir:\n$integral_Omega f dif ell_d := sup { integral_Omega g dif ell_d : g \" einfache messbare Funktion mit \" 0 <= g <= f \" auf \" Omega } in [0, +oo]$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Dritte Treppenstufe: Erweiterung auf beliebige nichtnegative messbare Funktionen mittels Supremum von Untersummen.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 3.16",
+      "type": "Definition",
+      "name": "Quasi- und Lebesgue-Integrierbarkeit",
+      "chapter": 3,
+      "section": "3.5",
+      "page": 52,
+      "stage": "stage-integral",
+      "subgroup": "sub-signed",
+      "importance": "core",
+      "order": 1,
+      "summary": "$integral f := integral f^+ - integral f^-$ (quasiintegr.: in $overline(RR)$, integr.: in $RR$)",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$f : Omega -> overline(RR)$ Lebesgue-messbar"
+      ],
+      "statement": "Für messbares $f : Omega -> overline(RR)$ definieren wir:\n$integral_Omega f dif ell_d := integral_Omega f^+ dif ell_d - integral_Omega f^- dif ell_d$,\nsofern die Differenz in $overline(RR)$ definiert ist (nicht $+oo - oo$).\n• Dann heißt $f$ quasiintegrierbar.\n• Existiert das Integral in $RR$ (beide Teile endlich), heißt $f$ Lebesgue-integrierbar.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Vierte und abschließende Treppenstufe: Erweiterung auf vorzeichenbehaftete Funktionen durch Zerlegung $f = f^+ - f^-$.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 3.18",
+      "type": "Definition",
+      "name": "Raum $cal(L)^1(Omega)$",
+      "chapter": 3,
+      "section": "3.5",
+      "page": 54,
+      "stage": "stage-integral",
+      "subgroup": "sub-signed",
+      "importance": "core",
+      "order": 3,
+      "summary": "$cal(L)^1(Omega) := { f : Omega -> RR : f \" Lebesgue-integrierbar\" }$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "Lebesgue-Integrierbarkeit (Definition 3.16)"
+      ],
+      "statement": "Mit $cal(L)^1((Omega, cal(M)_d, ell_d); RR) = cal(L)^1(Omega) := { f : Omega -> RR : f \" Lebesgue-integrierbar\" }$ bezeichnen wir den Vektorraum der reellwertigen Lebesgue-integrierbaren Funktionen auf $Omega$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Definiert den Funktionenraum vor dem Übergang zu f.ü.-Äquivalenzklassen in Stufe D (3.6).",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 3.24",
+      "type": "Definition",
+      "name": "Normierter Raum $L^1(Omega)$",
+      "chapter": 3,
+      "section": "3.6",
+      "page": 57,
+      "stage": "stage-convergence",
+      "subgroup": "sub-l1",
+      "importance": "core",
+      "order": 3,
+      "summary": "$L^1(Omega) := {[f] : f \" integrierbar\"}$ als Vektorraum modulo f.ü.",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "Äquivalenzrelation $tilde$ (fast überall gleich)"
+      ],
+      "statement": "Mit $L^1((Omega, cal(M)_d, ell_d); RR) = L^1(Omega) := { [f] : f : Omega -> overline(RR) \" Lebesgue-integrierbar\" }$\nbezeichnen wir den Vektorraum der Äquivalenzklassen integrierbarer Funktionen modulo fast-überall-Gleichheit (auf dem jede Klasse einen reellwertigen Repräsentanten besitzt).",
+      "proof": null,
+      "proved": false,
+      "role_note": "Übergang von Halbnorm auf $cal(L)^1(Omega)$ zu Äquivalenzklassen $L^1(Omega)$, um Definitheit zu erzwingen.",
+      "kind": "def",
+      "proof_dependencies": [
+        {
+          "dependent": "Definition 3.24",
+          "prerequisite": "Lemma 3.23",
+          "page": 57,
+          "evidence": "„Dass es sich um einen Vektorraum handelt, folgt aus dem letzten Lemma...“ (S. 57)"
+        }
+      ]
+    },
+    {
+      "id": "Definition 3.26",
+      "type": "Definition",
+      "name": "Die Räume $L^p(Omega)$ und $L^oo(Omega)$",
+      "chapter": 3,
+      "section": "3.6",
+      "page": 58,
+      "stage": "stage-convergence",
+      "subgroup": "sub-l1",
+      "importance": "core",
+      "order": 5,
+      "summary": "$L^p(Omega)$ ($|f|^p in L^1$), wes. Supremum $op(\"ess sup\")$ und $L^oo(Omega)$",
+      "prerequisites": [
+        "$Omega in cal(M)_d$",
+        "$p in [1, +oo)$ bzw. $p = +oo$"
+      ],
+      "statement": "1. Für $p in [1, +oo)$: $cal(L)^p(Omega) := { f : Omega -> RR : f \" messbar, \" |f|^p in cal(L)^1(Omega) }$, $L^p(Omega) = { [f] : f in cal(L)^p(Omega) }$.\n2. Das wesentliche Supremum von $g : Omega -> overline(RR)$ ist $op(\"ess sup\", limits: #true)_(x in Omega) g(x) := inf { c in RR : g(x) <= c \" f.ü. in \" Omega }$. $f$ heißt wesentlich beschränkt, falls $op(\"ess sup\") |f| < +oo$.\n3. Für $p = +oo$: $cal(L)^oo(Omega) := { f : Omega -> RR \" messbar und wes. beschränkt\" }$, $L^oo(Omega) = { [f] : f in cal(L)^oo(Omega) }$.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Definiert die gesamte Skala der Lebesgue-Räume als eigenständige Geschwisterräume (Inklusionen $L^q subset L^p$ gelten nicht ohne $ell_d(Omega) < oo$!).",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 3.34",
+      "type": "Definition",
+      "name": "Iterierte Integrale und Doppelintegrierbarkeit",
+      "chapter": 3,
+      "section": "3.9",
+      "page": 65,
+      "stage": "stage-prod",
+      "subgroup": "sub-product",
+      "importance": "core",
+      "order": 1,
+      "summary": "$integral_(RR^d) integral_(RR^(d')) f(x,y) dif ell_(d')(y) dif ell_d(x)$ und Doppelintegrierbarkeit",
+      "prerequisites": [
+        "$f : RR^d times RR^(d') -> overline(RR)$",
+        "$f(x, dot)$ für f.a. $x$ quasiintegrierbar",
+        "$F(x) = integral_(RR^(d')) f(x, dot) dif ell_(d')$ quasiintegrierbar"
+      ],
+      "statement": "Ist $f(x, dot)$ für f.a. $x in RR^d$ quasiintegrierbar und $F(x) := integral_(RR^(d')) f(x, dot) dif ell_(d')$ (bzw. $0$ sonst) quasiintegrierbar über $RR^d$, definieren wir:\n$integral_(RR^d) integral_(RR^(d')) f(x, y) dif ell_(d')(y) dif ell_d(x) := integral_(RR^d) F dif ell_d$ (analog in umgekehrter Reihenfolge).\n$f$ heißt doppelintegrierbar, falls beide iterierte Integrale existieren und endlich sind.",
+      "proof": null,
+      "proved": false,
+      "role_note": "Definiert iterierte Integrale — zunächst ohne Garantie, dass beide Reihenfolgen übereinstimmen.",
+      "kind": "def",
+      "proof_dependencies": []
+    },
+    {
+      "id": "Definition 3.44",
+      "type": "Definition",
+      "name": "$C^k$-Diffeomorphismus",
+      "chapter": 3,
+      "section": "3.10",
+      "page": 73,
+      "stage": "stage-prod",
+      "subgroup": "sub-transform",
+      "importance": "core",
+      "order": 2,
+      "summary": "Bijektion $Phi : U -> V$ offen, $Phi$ und $Phi^(-1)$ $k$-mal stetig diff'bar",
+      "prerequisites": [
+        "offene Mengen $U, V subset RR^d$",
+        "$k >= 1$"
+      ],
+      "statement": "Für offene Mengen $U, V subset RR^d$ heißt $Phi : U -> V$ ein $C^k$-Diffeomorphismus, falls $Phi$ bijektiv ist und sowohl $Phi$ als auch $Phi^(-1)$ $k$-mal stetig differenzierbar sind (damit ist $D Phi|_x$ überall invertierbar mit $D(Phi^(-1))|_(Phi(x)) = (D Phi|_x)^(-1)$).",
+      "proof": null,
+      "proved": false,
+      "role_note": "Präzisiert die zulässigen Koordinatentransformationen im $RR^d$.",
+      "kind": "def",
+      "proof_dependencies": []
+    }
+  ]
+}
